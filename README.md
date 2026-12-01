@@ -1,75 +1,84 @@
-# Nuxt Minimal Starter
+🌍 GeoShield
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+AI-Powered Watershed Monitoring & Early Disaster Warning System
 
-## Setup
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=Observe.+Analyze.+Predict.+Protect.;Smarter+Geospatial+Intelligence." alt="Animated typing text" />
+</p><p align="center">
+  <img src="https://img.shields.io/badge/Nuxt-4-00DC82?style=for-the-badge&logo=nuxt.js&logoColor=white" />
+  <img src="https://img.shields.io/badge/Vue.js-3-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white" />
+  <img src="https://img.shields.io/badge/Composition_API-42B883?style=for-the-badge&logo=vue.js&logoColor=white" />
+</p>✨ About
 
-Make sure to install dependencies:
+GeoShield is a geospatial intelligence platform designed to monitor environmental changes and assess potential natural disaster risks using satellite imagery, GIS, and AI/ML technologies.
 
-```bash
-# npm
+🛠️ Built With
+
+- Nuxt 4 – Frontend framework
+- Vue 3 – Reactive UI development
+- Tailwind CSS – Utility-first styling
+- Composition API – Component logic and state management
+- JavaScript / TypeScript – Application development
+
+📁 Project Structure
+
+GeoShield/
+├── app/
+│   ├── assets/
+│   ├── components/
+│   ├── composables/
+│   ├── layouts/
+│   ├── pages/
+│   └── app.vue
+├── public/
+├── server/
+├── nuxt.config.ts
+├── package.json
+└── README.md
+
+🚀 Getting Started
+
+Prerequisites
+
+- Node.js (LTS)
+- npm / pnpm / yarn
+
+Installation
+
+# Clone the repository
+git clone <YOUR_REPOSITORY_URL>
+
+# Navigate to the project
+cd GeoShield
+
+# Install dependencies
 npm install
 
-# pnpm
-pnpm install
+Development
 
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
 npm run dev
 
-# pnpm
-pnpm dev
+Open "http://localhost:3000" (http://localhost:3000) in your browser.
 
-# yarn
-yarn dev
+Production Build
 
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
+# Build the application
 npm run build
 
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
+# Preview production build
 npm run preview
 
-# pnpm
-pnpm preview
+📌 Project Status
 
-# yarn
-yarn preview
+🚧 Currently under development.
 
-# bun
-bun run preview
-```
+📄 License
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+This project is developed for academic and research purposes.
+
+---
+
+<p align="center">
+  <b>GeoShield</b> · Observe. Analyze. Predict. Protect. 🌍
+</p>
