@@ -1,21 +1,25 @@
 # 🌍 GeoShield
 
-\<p align="center">   \<img src="[https://nuxt.com/assets/design-kit/icon-green.svg](https://nuxt.com/assets/design-kit/icon-green.svg)" width="90" alt="Nuxt Logo" /> \</p>
+<p align="center">
+  <img src="https://nuxt.com/assets/design-kit/icon-green.svg" width="90" alt="Nuxt Logo" />
+</p>
 
-\<h1 align="center">GeoShield\</h1>
+<h1 align="center">🌍 GeoShield</h1>
 
-\<p align="center">   \<b>AI-Powered Watershed Monitoring & Early Disaster Warning System\</b> \</p>
+<p align="center">
+  <b>AI-Powered Watershed Monitoring & Early Disaster Warning System</b>
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=Observe.+Analyze.+Predict.+Protect.;Smarter+Geospatial+Intelligence](https://readme-typing-svg.demolab.com?font=Fira+Code\&weight=500\&size=20\&pause=1000\&color=36BCF7\&center=true\&vCenter=true\&width=600\&lines=Observe.+Analyze.+Predict.+Protect.;Smarter+Geospatial+Intelligence)." alt="Animated typing text" />
-\</p>
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=Observe.+Analyze.+Predict.+Protect.;Smarter+Geospatial+Intelligence." alt="Animated typing text" />
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Nuxt-4-00DC82?style=for-the-badge&logo=nuxt.js&logoColor=white](https://img.shields.io/badge/Nuxt-4-00DC82?style=for-the-badge\&logo=nuxt.js\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Vue.js-3-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white](https://img.shields.io/badge/Vue.js-3-4FC08D?style=for-the-badge\&logo=vue.js\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge\&logo=tailwindcss\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Composition_API-42B883?style=for-the-badge&logo=vue.js&logoColor=white](https://img.shields.io/badge/Composition_API-42B883?style=for-the-badge\&logo=vue.js\&logoColor=white)" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Nuxt-4-00DC82?style=for-the-badge&logo=nuxt.js&logoColor=white" />
+  <img src="https://img.shields.io/badge/Vue.js-3-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white" />
+  <img src="https://img.shields.io/badge/Composition_API-42B883?style=for-the-badge&logo=vue.js&logoColor=white" />
+</p>
 
 ## ✨ About
 
