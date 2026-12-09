@@ -54,6 +54,13 @@ const menuOpen = ref(false)
           <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand"></span>
         </span>
       </NuxtLink>
+            <!-- Login button (desktop) -->
+      <NuxtLink
+        to="/login"
+        class="hidden rounded-full border border-brand/60 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand/10 lg:block"
+      >
+        Login
+      </NuxtLink>
 
       <!-- Hamburger button (mobile) -->
       <button
