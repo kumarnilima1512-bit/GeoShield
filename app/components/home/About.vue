@@ -1,65 +1,75 @@
 <script setup lang="ts">
-// Each row is one object. Edit this list to change the text.
-const points = [
+// Three small highlights. Edit this list to change them.
+const pillars = [
   {
-    title: 'Data-Driven Insights',
-    text: 'Satellite imagery and terrain data turned into clear risk maps.',
-    icon: 'M4 19V9m6 10V5m6 14v-7m6 7H2',
+    label: 'Build Resilience',
+    color: 'text-brand',
+    icon: 'M5 19c0-8 5-13 14-14 0 9-5 14-14 14Z M5 19c2-4 5-7 9-9',
   },
   {
-    title: 'Early Warnings',
-    text: 'Alerts reach communities before disaster strikes.',
-    icon: 'M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2z M10 21h4',
+    label: 'Protect Lives',
+    color: 'text-sky-400',
+    icon: 'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0 M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18',
   },
   {
-    title: 'Sustainable Future',
-    text: 'Protecting watersheds today for a greener tomorrow.',
-    icon: 'M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z M12 8v8 M12 12l3-3',
+    label: 'Preserve Nature',
+    color: 'text-brand',
+    icon: 'M12 21v-9 M12 12c0-4-3-6-7-6 0 4 3 6 7 6Z M12 14c0-3 2-5 6-5 0 3-2 5-6 5Z',
   },
 ]
 </script>
 
 <template>
-  <section class="mx-auto max-w-7xl px-6 pb-20">
-    <div class="glass-card grid items-center gap-10 p-8 lg:grid-cols-[1fr_2fr] lg:p-12">
-      <!-- Left: text -->
-      <div>
-        <p class="flex items-center gap-3 text-xs font-semibold tracking-widest text-brand">
-          ABOUT GEOSHIELD
-          <span class="h-px w-16 bg-brand/40"></span>
-        </p>
-        <h2 class="mt-3 text-3xl font-bold text-white md:text-4xl">
-          Protecting Lives.<br />
-          <span class="text-brand">Preserving Nature.</span>
-        </h2>
-        <p class="mt-4 text-slate-300">
-          GeoShield combines AI, GIS and remote sensing to monitor watersheds and warn
-          communities about landslides and floods early.
-        </p>
-        <NuxtLink to="/about" class="btn-outline mt-8">
-          Learn More
-          <span aria-hidden="true">→</span>
-        </NuxtLink>
+  <section class="border-t border-white/10 bg-navy-900">
+    <div class="mx-auto grid max-w-7xl items-center lg:grid-cols-2">
+      <!-- Left: photo with a curved edge -->
+      <div class="h-64 overflow-hidden lg:h-full lg:min-h-[20rem] lg:rounded-r-[8rem]">
+        <img
+          src="/about-landslide.jpg"
+          alt="Landslide on a forested mountain slope"
+          class="h-full w-full object-cover"
+        />
       </div>
 
-      <!-- Right: three points -->
-      <div class="grid gap-6 sm:grid-cols-3">
-        <div v-for="point in points" :key="point.title" class="text-center sm:text-left">
-          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-brand/40 bg-brand/10 sm:mx-0">
-            <svg
-              class="h-7 w-7 text-brand"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+      <!-- Right: text -->
+      <div class="px-6 py-12 lg:px-16">
+        <h2 class="text-3xl font-bold text-white md:text-4xl">
+          About <span class="text-brand">GeoShield</span>
+        </h2>
+        <p class="mt-4 max-w-xl text-slate-300">
+          GeoShield is an AI-powered platform designed to predict and mitigate natural
+          disasters, focusing on landslides, floods, and watershed management. By combining
+          satellite data, GIS technology, and machine learning, we aim to build a safer,
+          more resilient future.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-6">
+          <ul class="flex flex-wrap gap-6 sm:divide-x sm:divide-white/10">
+            <li
+              v-for="p in pillars"
+              :key="p.label"
+              class="flex flex-col items-center gap-2 text-xs text-slate-300 sm:px-6 sm:first:pl-0"
             >
-              <path :d="point.icon" />
-            </svg>
-          </div>
-          <h3 class="mt-4 font-semibold text-white">{{ point.title }}</h3>
-          <p class="mt-2 text-sm text-slate-400">{{ point.text }}</p>
+              <svg
+                class="h-7 w-7"
+                :class="p.color"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path :d="p.icon" />
+              </svg>
+              {{ p.label }}
+            </li>
+          </ul>
+
+          <NuxtLink to="/about" class="btn-outline !border-brand/60 !text-brand hover:bg-brand/10 sm:ml-auto">
+            Learn More
+            <span aria-hidden="true">→</span>
+          </NuxtLink>
         </div>
       </div>
     </div>
