@@ -26,10 +26,15 @@ const reasons = [
     <!-- Background art placeholder (right side) -->
     <div class="pointer-events-none absolute inset-0">
       <div class="absolute -right-32 top-0 h-[44rem] w-[44rem] rounded-full bg-brand-teal/15 blur-3xl"></div>
-      <div
-        class="absolute right-0 top-0 hidden h-full w-1/2 opacity-40 lg:block
-               bg-[radial-gradient(ellipse_at_70%_30%,#134e4a_0%,#0c2a4a_50%,transparent_80%)]"
-      ></div>
+            <img
+        src="/about-hero.jpg"
+        alt=""
+        class="absolute right-0 top-0 hidden h-full w-3/5 object-cover object-left opacity-80 lg:block"
+        :style="{
+          maskImage: 'linear-gradient(to right, transparent, black 40%)',
+          WebkitMaskImage: 'linear-gradient(to right, transparent, black 40%)',
+        }"
+      />
     </div>
 
     <div class="relative mx-auto max-w-7xl px-6 py-16">

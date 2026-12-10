@@ -73,14 +73,16 @@ const features = [
         </div>
 
         <!-- Shield with rings (CSS placeholder) -->
-        <div class="relative mx-auto flex h-72 w-72 items-center justify-center">
-          <div class="absolute inset-0 rounded-full border border-brand-teal/30"></div>
-          <div class="absolute inset-6 rounded-full border border-brand-teal/20"></div>
-          <svg class="h-40 w-40 drop-shadow-[0_0_30px_rgba(45,212,191,0.6)]" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="#0c1a2e" stroke="#2dd4bf" stroke-width="1" />
-            <path d="M7 16l3.5-5 2.5 3 2-2.5L17 16H7Z" fill="#4ade80" />
-          </svg>
-        </div>
+                <!-- Globe with shield -->
+        <img
+          src="/features-globe.jpg"
+          alt="Earth protected by the GeoShield emblem"
+          class="mx-auto w-full max-w-xl rounded-3xl"
+          :style="{
+            maskImage: 'radial-gradient(ellipse at center, black 55%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse at center, black 55%, transparent 100%)',
+          }"
+        />
       </div>
     </section>
 
