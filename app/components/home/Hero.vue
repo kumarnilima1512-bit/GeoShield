@@ -1,9 +1,12 @@
 <template>
   <section class="relative overflow-hidden">
-    <!-- Soft glow in the background -->
+           <!-- Deep-space background that fades into the page -->
     <div class="pointer-events-none absolute inset-0">
-      <div class="absolute -right-40 top-0 h-[40rem] w-[40rem] rounded-full bg-brand-teal/20 blur-3xl"></div>
-      <div class="absolute right-20 top-40 h-96 w-96 rounded-full bg-brand/10 blur-3xl"></div>
+      <div class="absolute inset-0 bg-[url('/space-bg.jpg')] bg-cover bg-center"></div>
+      <!-- keep the left side dark so the text is easy to read -->
+      <div class="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/30 to-transparent"></div>
+      <!-- fade the bottom into the next section so there is no hard edge -->
+      <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-navy-950"></div>
     </div>
 
     <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:py-24">
@@ -38,24 +41,13 @@
         </div>
       </div>
 
-      <!-- Right: globe (made with CSS for now) -->
-      <div class="relative mx-auto flex h-80 w-80 items-center justify-center md:h-[28rem] md:w-[28rem]">
-        <!-- radar rings -->
-        <div class="absolute inset-0 rounded-full border border-brand/20"></div>
-        <div class="absolute inset-8 rounded-full border border-brand/20"></div>
-
-        <!-- the globe -->
-        <div
-          class="relative h-4/5 w-4/5 rounded-full shadow-[0_0_80px_rgba(45,212,191,0.35)]
-                 bg-[radial-gradient(circle_at_30%_30%,#2dd4bf_0%,#0c4a6e_45%,#07111f_100%)]"
-        >
-          <!-- risk hotspot -->
-          <div class="absolute left-[55%] top-[35%] h-24 w-24 rounded-full bg-risk-high/70 blur-xl"></div>
-          <div class="absolute left-[60%] top-[42%] h-12 w-12 rounded-full bg-risk-veryhigh/80 blur-lg"></div>
-        </div>
+            <!-- Right: real 3D Earth -->
+      <div class="relative mx-auto h-80 w-80 sm:h-[26rem] sm:w-[26rem] lg:h-[34rem] lg:w-[34rem]">
+              <!-- Right: globe -->
+      <HomeGlobe />
 
         <!-- Landslide risk badge -->
-        <div class="glass-card absolute right-0 top-4 flex items-center gap-3 px-4 py-3">
+        <div class="glass-card pointer-events-none absolute right-0 top-4 flex items-center gap-3 px-4 py-3">
           <span class="text-2xl text-risk-veryhigh">⚠</span>
           <div>
             <p class="text-xs text-slate-300">Landslide Risk</p>

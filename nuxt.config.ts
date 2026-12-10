@@ -8,11 +8,21 @@ export default defineNuxtConfig({
     cssPath: '~/assets/css/main.css',
   },
 
+  build: {
+    transpile: ['globe.gl', 'three-globe'],
+  },
+
+  vite: {
+    optimizeDeps: {
+      include: ['globe.gl'],
+    },
+  },
+
   app: {
     head: {
       title: 'GeoShield | Predict. Protect. Preserve.',
       meta: [
-        { name: 'description', content: 'AI-Powered Watershed Monitoring & Early Disaster Warning System' },
+        { name: 'description', content: 'AI-Powered Watershed & Early Disaster Warning System' },
       ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
