@@ -17,16 +17,9 @@ const menuOpen = ref(false)
   <header class="sticky top-0 z-50 border-b border-white/10 bg-navy-950/80 backdrop-blur">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
       <!-- Logo -->
-      <NuxtLink to="/" class="flex items-center gap-3">
-        <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"
-            fill="#0c1a2e"
-            stroke="#4ade80"
-            stroke-width="1.5"
-          />
-          <path d="M7 16l3.5-5 2.5 3 2-2.5L17 16H7Z" fill="#2dd4bf" />
-        </svg>
+            <!-- Logo -->
+      <NuxtLink to="/" class="flex items-center gap-3" aria-label="GeoShield home">
+        <img src="/logo-icon.jpg" alt="GeoShield" class="h-12 w-auto" />
         <span class="text-2xl font-bold text-white">Geo<span class="text-brand">Shield</span></span>
       </NuxtLink>
 

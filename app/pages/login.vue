@@ -1,98 +1,223 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'auth' })
+definePageMeta({ layout: 'auth' }) // use the blank layout, with no header or footer
 useHead({ title: 'Login | GeoShield' })
 
+const email = ref('')
+const password = ref('')
+const remember = ref(false)
+const showPassword = ref(false)
+const loading = ref(false)
+const error = ref('')
+
+// The three bullet points on the left side
 const perks = [
-  { label: 'View real-time risk analysis', icon: 'M5 20V12 M12 20V6 M19 20V10' },
-  { label: 'Explore interactive geospatial maps', icon: 'M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
-  { label: 'Get early disaster warnings', icon: 'M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2z M10 21h4' },
+  { text: 'View real-time risk analysis', icon: 'M5 20V10 M12 20V4 M19 20v-7' },
+  { text: 'Explore interactive geospatial maps', icon: 'M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
+  { text: 'Get early disaster warnings', icon: 'M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2z M10 21h4' },
 ]
 
-const form = reactive({ email: '', password: '', remember: false })
-const showPassword = ref(false)
+async function handleLogin() {
+  error.value = ''
 
-function submit() {
-  // TODO (Nilima): call the login API here
-  console.log('Login:', { email: form.email, remember: form.remember })
-  navigateTo('/dashboard')
+  if (!email.value || !password.value) {
+    error.value = 'Please enter your email and password.'
+    return
+  }
+  if (!/^\S+@\S+\.\S+$/.test(email.value)) {
+    error.value = 'Please enter a valid email address.'
+    return
+  }
+
+  loading.value = true
+
+  // TODO (Nilima): replace this block with the real backend call, for example:
+  // const res = await $fetch('/api/login', { method: 'POST', body: { email: email.value, password: password.value } })
+  await new Promise((resolve) => setTimeout(resolve, 800)) // fake delay for now
+  loading.value = false
+
+  await navigateTo('/dashboard')
 }
-
-const input =
-  'w-full rounded-xl border border-white/20 bg-navy-900/60 py-3 pl-11 pr-11 text-sm text-white placeholder-slate-400 outline-none transition focus:border-brand focus:ring-1 focus:ring-brand'
 </script>
 
 <template>
-  <!-- Left -->
-  <div>
-    <h1 class="text-4xl font-extrabold text-white md:text-6xl">
-      Welcome <span class="text-brand">Back!</span>
-    </h1>
-    <p class="mt-4 max-w-sm text-lg text-slate-200">
-      Sign in to access your personalized disaster prediction dashboard.
-    </p>
+  <main class="relative min-h-screen overflow-hidden">
+    <!-- ===== Background ===== -->
+    <div class="pointer-events-none absolute inset-0">
+      <div class="absolute inset-0 bg-[linear-gradient(135deg,#0b3b2e,#07111f)] bg-[url('/about-landscape.jpg')] bg-cover bg-center"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-navy-950/85 via-navy-950/55 to-navy-950/90"></div>
+      <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-navy-950/80"></div>
 
-    <ul class="mt-10 space-y-5">
-      <li v-for="p in perks" :key="p.label" class="flex items-center gap-4">
-        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-brand/50 text-brand">
-          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path :d="p.icon" />
-          </svg>
-        </span>
-        <span class="max-w-[12rem] text-sm text-slate-200">{{ p.label }}</span>
-      </li>
-    </ul>
-
-    <p class="mt-12 hidden -rotate-6 font-serif text-2xl italic text-slate-200 lg:block">
-      Together for a <br /> <span class="text-brand-teal">Safer Tomorrow</span>
-    </p>
-  </div>
-
-  <!-- Right: card -->
-  <form class="glass-card mx-auto w-full max-w-md border-brand/30 p-8" @submit.prevent="submit">
-    <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-brand/50 bg-brand/10 text-4xl text-brand">
-      👤
-    </div>
-    <h2 class="mt-4 text-center text-2xl font-bold text-white">
-      Login to <span class="text-brand">GeoShield</span>
-    </h2>
-    <p class="mt-1 text-center text-sm text-slate-300">Enter your credentials to continue</p>
-
-    <div class="mt-8 space-y-4">
-      <div class="relative">
-        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">✉</span>
-        <input v-model="form.email" type="email" required placeholder="Email Address" :class="input" />
-      </div>
-      <div class="relative">
-        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">🔒</span>
-        <input v-model="form.password" :type="showPassword ? 'text' : 'password'" required placeholder="Password" :class="input" />
-        <button type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white"
-                @click="showPassword = !showPassword">
-          {{ showPassword ? 'Hide' : 'Show' }}
-        </button>
-      </div>
+            <!-- Earth horizon at the bottom: fades out at the top and right so it blends into the page -->
+      <img
+        src="/earth-horizon.jpg"
+        alt=""
+        class="absolute bottom-0 left-0 h-[65%] w-full object-cover object-bottom lg:w-[78%]"
+        style="
+          -webkit-mask-image: linear-gradient(to top, #000 45%, transparent 100%), linear-gradient(to right, #000 55%, transparent 100%);
+          -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to top, #000 45%, transparent 100%), linear-gradient(to right, #000 55%, transparent 100%);
+          mask-composite: intersect;
+        "
+      />
     </div>
 
-    <div class="mt-4 flex items-center justify-between text-sm">
-      <label class="flex items-center gap-2 text-slate-300">
-        <input v-model="form.remember" type="checkbox" class="h-4 w-4 accent-green-400" /> Remember Me
-      </label>
-      <a href="#" class="text-brand hover:underline">Forgot Password?</a>
+    <div class="relative mx-auto grid min-h-screen max-w-7xl items-center gap-12 px-6 py-10 lg:grid-cols-2">
+      <!-- ===== Left: welcome text ===== -->
+      <section class="hidden lg:block">
+        <NuxtLink to="/" class="inline-flex items-center gap-3">
+          <img src="/logo-icon.jpg" alt="GeoShield" class="h-16 w-auto mix-blend-screen" />
+          <div>
+            <p class="text-3xl font-bold text-white">Geo<span class="text-brand">Shield</span></p>
+            <p class="text-sm text-slate-200">Predict. Protect. Preserve.</p>
+          </div>
+        </NuxtLink>
+
+        <h1 class="mt-14 text-5xl font-extrabold text-white xl:text-6xl">
+          Welcome <span class="text-brand">Back!</span>
+        </h1>
+        <p class="mt-4 max-w-sm text-lg text-slate-200">
+          Sign in to access your personalized disaster prediction dashboard.
+        </p>
+
+        <ul class="mt-10 space-y-5">
+          <li v-for="perk in perks" :key="perk.text" class="flex items-center gap-4">
+            <span class="flex h-12 w-12 items-center justify-center rounded-full border border-brand/50 bg-navy-900/70">
+              <svg class="h-6 w-6 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path :d="perk.icon" />
+              </svg>
+            </span>
+            <span class="max-w-[12rem] text-sm text-slate-100">{{ perk.text }}</span>
+          </li>
+        </ul>
+
+        <p class="mt-24 max-w-[14rem] font-serif text-3xl italic leading-snug text-white">
+          Together for a Safer Tomorrow
+        </p>
+        <div class="mt-2 h-0.5 w-56 rounded-full bg-gradient-to-r from-brand to-transparent"></div>
+      </section>
+
+      <!-- ===== Right: login card ===== -->
+      <section class="mx-auto w-full max-w-md">
+        <!-- small logo on phones (the left side is hidden there) -->
+        <NuxtLink to="/" class="mb-6 flex items-center justify-center gap-2 lg:hidden">
+          <img src="/logo-icon.jpg" alt="GeoShield" class="h-12 w-auto mix-blend-screen" />
+          <span class="text-2xl font-bold text-white">Geo<span class="text-brand">Shield</span></span>
+        </NuxtLink>
+
+        <div class="rounded-3xl border border-brand/40 bg-navy-900/70 p-8 shadow-[0_0_60px_rgba(45,212,191,0.15)] backdrop-blur-md">
+          <!-- user icon -->
+          <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-brand/50 bg-navy-800/80 shadow-glow">
+            <svg class="h-9 w-9 text-brand" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7H4z" />
+            </svg>
+          </div>
+
+          <h2 class="mt-5 text-center text-2xl font-bold text-white">
+            Login to <span class="text-brand">GeoShield</span>
+          </h2>
+          <p class="mt-1 text-center text-sm text-slate-300">Enter your credentials to continue</p>
+
+          <form class="mt-7 space-y-4" novalidate @submit.prevent="handleLogin">
+            <!-- Email -->
+            <div class="relative">
+              <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              <input
+                v-model="email"
+                type="email"
+                autocomplete="email"
+                placeholder="Email Address"
+                class="w-full rounded-xl border border-white/20 bg-navy-950/50 py-3.5 pl-12 pr-4 text-white placeholder-slate-400 outline-none transition focus:border-brand focus:ring-1 focus:ring-brand"
+              />
+            </div>
+
+            <!-- Password -->
+            <div class="relative">
+              <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+              </svg>
+              <input
+                v-model="password"
+                :type="showPassword ? 'text' : 'password'"
+                autocomplete="current-password"
+                placeholder="Password"
+                class="w-full rounded-xl border border-white/20 bg-navy-950/50 py-3.5 pl-12 pr-12 text-white placeholder-slate-400 outline-none transition focus:border-brand focus:ring-1 focus:ring-brand"
+              />
+              <button
+                type="button"
+                class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300 hover:text-white"
+                :aria-label="showPassword ? 'Hide password' : 'Show password'"
+                @click="showPassword = !showPassword"
+              >
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                  <path v-if="showPassword" d="M3 3l18 18" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Remember / forgot -->
+            <div class="flex items-center justify-between text-sm">
+              <label class="flex cursor-pointer items-center gap-2 text-slate-200">
+                <input v-model="remember" type="checkbox" class="h-4 w-4 rounded border-white/30 bg-transparent accent-emerald-400" />
+                Remember Me
+              </label>
+              <a href="#" class="text-brand hover:underline">Forgot Password?</a>
+            </div>
+
+            <!-- Error message -->
+            <p v-if="error" class="rounded-lg border border-risk-veryhigh/40 bg-risk-veryhigh/10 px-3 py-2 text-sm text-red-300">
+              {{ error }}
+            </p>
+
+            <!-- Login button -->
+            <button
+              type="submit"
+              :disabled="loading"
+              class="btn-primary w-full justify-center py-3.5 text-base disabled:cursor-not-allowed disabled:opacity-70"
+            >
+              <span v-if="loading">Signing in…</span>
+              <template v-else>
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4 M10 17l5-5-5-5 M15 12H3" />
+                </svg>
+                Login
+              </template>
+            </button>
+
+            <!-- or -->
+            <div class="flex items-center gap-4 text-sm text-slate-300">
+              <span class="h-px flex-1 bg-white/15"></span>
+              or
+              <span class="h-px flex-1 bg-white/15"></span>
+            </div>
+
+            <!-- Google -->
+            <button
+              type="button"
+              class="flex w-full items-center justify-center gap-3 rounded-full bg-white py-3.5 font-semibold text-slate-800 transition hover:bg-slate-100"
+            >
+              <svg class="h-5 w-5" viewBox="0 0 48 48">
+                <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z" />
+                <path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.1 5.5c4.3-4 6.8-9.9 6.8-16.9z" />
+                <path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z" />
+                <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.1-5.5c-2 1.4-4.6 2.3-8.8 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z" />
+              </svg>
+              Continue with Google
+            </button>
+          </form>
+
+          <p class="mt-6 text-center text-sm text-slate-300">
+            Don't have an account?
+            <NuxtLink to="/register" class="font-semibold text-brand hover:underline">Sign Up →</NuxtLink>
+          </p>
+        </div>
+      </section>
     </div>
-
-    <button type="submit" class="btn-primary mt-6 w-full justify-center">Login →</button>
-
-    <div class="my-5 flex items-center gap-4 text-sm text-slate-400">
-      <span class="h-px flex-1 bg-white/15"></span> or <span class="h-px flex-1 bg-white/15"></span>
-    </div>
-
-    <button type="button" class="flex w-full items-center justify-center gap-3 rounded-full bg-white py-3 text-sm font-semibold text-navy-900 transition hover:bg-slate-200">
-      <span class="font-bold text-blue-600">G</span> Continue with Google
-    </button>
-
-    <p class="mt-6 text-center text-sm text-slate-300">
-      Don't have an account?
-      <NuxtLink to="/signup" class="font-semibold text-brand hover:underline">Sign Up →</NuxtLink>
-    </p>
-  </form>
+  </main>
 </template>

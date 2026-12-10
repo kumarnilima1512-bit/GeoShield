@@ -47,13 +47,13 @@
       <HomeGlobe />
 
         <!-- Landslide risk badge -->
-        <div class="glass-card pointer-events-none absolute right-0 top-4 flex items-center gap-3 px-4 py-3">
+        <!-- <div class="glass-card pointer-events-none absolute right-0 top-4 flex items-center gap-3 px-4 py-3">
           <span class="text-2xl text-risk-veryhigh">⚠</span>
           <div>
             <p class="text-xs text-slate-300">Landslide Risk</p>
             <p class="text-sm font-bold text-risk-veryhigh">High</p>
           </div>
-        </div>
+        </div> -->
       </div>
     </div>
   </section>
