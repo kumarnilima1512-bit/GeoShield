@@ -30,7 +30,7 @@ async function handleLogin() {
 
   loading.value = true
 
-  // TODO (Nilima): replace this block with the real backend call, for example:
+  // TODO  replace this block with the real backend call, for example:
   // const res = await $fetch('/api/login', { method: 'POST', body: { email: email.value, password: password.value } })
   await new Promise((resolve) => setTimeout(resolve, 800)) // fake delay for now
   loading.value = false
@@ -65,7 +65,7 @@ async function handleLogin() {
       <!-- ===== Left: welcome text ===== -->
       <section class="hidden lg:block">
         <NuxtLink to="/" class="inline-flex items-center gap-3">
-          <img src="/logo-icon.jpg" alt="GeoShield" class="h-16 w-auto mix-blend-screen" />
+          <img src="/logo-full.jpg" alt="GeoShield" class="h-16 w-auto mix-blend-screen" />
           <div>
             <p class="text-3xl font-bold text-white">Geo<span class="text-brand">Shield</span></p>
             <p class="text-sm text-slate-200">Predict. Protect. Preserve.</p>
