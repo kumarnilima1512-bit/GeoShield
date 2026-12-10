@@ -10,7 +10,7 @@ const year = new Date().getFullYear()
     <div class="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:grid-cols-2 lg:grid-cols-4">
       <!-- Brand -->
       <div>   <NuxtLink to="/" class="inline-flex items-center gap-3" aria-label="GeoShield home">
-          <img src="/logo-icon.jpg" alt="GeoShield" class="h-12 w-auto" />
+          <img src="/logo-full.jpg" alt="GeoShield" class="h-12 w-auto" />
           <span class="text-2xl font-bold text-white">Geo<span class="text-brand">Shield</span></span>
         </NuxtLink>
         <p class="mt-3 text-sm italic text-slate-400">For a Safer, Greener Tomorrow</p>

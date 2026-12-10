@@ -19,7 +19,7 @@ const menuOpen = ref(false)
       <!-- Logo -->
             <!-- Logo -->
       <NuxtLink to="/" class="flex items-center gap-3" aria-label="GeoShield home">
-        <img src="/logo-icon.jpg" alt="GeoShield" class="h-12 w-auto" />
+        <img src="/logo-full.jpg" alt="GeoShield" class="h-12 w-auto" />
         <span class="text-2xl font-bold text-white">Geo<span class="text-brand">Shield</span></span>
       </NuxtLink>
 

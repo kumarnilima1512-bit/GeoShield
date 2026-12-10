@@ -29,7 +29,7 @@ onMounted(() => {
   >
     <!-- Logo -->
     <NuxtLink to="/" class="flex flex-col items-center px-4 pt-6 text-center" @click="emit('close')">
-      <img src="/logo-icon.jpg" alt="GeoShield" class="h-16 w-auto mix-blend-screen" />
+      <img src="/logo-full.jpg" alt="GeoShield" class="h-16 w-auto mix-blend-screen" />
       <span class="mt-1 text-2xl font-bold text-white">Geo<span class="text-brand">Shield</span></span>
       <span class="text-[11px] text-slate-300">Predict. Protect. Preserve.</span>
     </NuxtLink>

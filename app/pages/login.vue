@@ -100,7 +100,7 @@ async function handleLogin() {
       <section class="mx-auto w-full max-w-md">
         <!-- small logo on phones (the left side is hidden there) -->
         <NuxtLink to="/" class="mb-6 flex items-center justify-center gap-2 lg:hidden">
-          <img src="/logo-icon.jpg" alt="GeoShield" class="h-12 w-auto mix-blend-screen" />
+          <img src="/logo-full.jpg" alt="GeoShield" class="h-12 w-auto mix-blend-screen" />
           <span class="text-2xl font-bold text-white">Geo<span class="text-brand">Shield</span></span>
         </NuxtLink>
 
