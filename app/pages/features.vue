@@ -56,16 +56,16 @@ const features = [
         <div class="absolute -right-32 -top-20 h-[36rem] w-[36rem] rounded-full bg-brand-teal/20 blur-3xl"></div>
       </div>
 
-      <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 lg:grid-cols-2">
+      <div class="relative mx-auto grid max-w-7xl items-center gap-6 px-6 py-8 sm:py-12 lg:grid-cols-2 lg:gap-10 lg:py-16">
         <div>
           <span class="inline-flex items-center gap-2 rounded-full border border-brand/40 px-4 py-2 text-sm text-white">
             <span class="text-risk-moderate">★</span> Our Features
           </span>
-          <h1 class="mt-6 text-4xl font-extrabold leading-tight text-white md:text-6xl">
+          <h1 class="mt-4 text-3xl font-extrabold leading-tight text-white sm:mt-6 sm:text-4xl md:text-6xl">
             Powerful Features for a
             <span class="text-brand">Safer Tomorrow</span>
           </h1>
-          <p class="mt-6 max-w-lg text-slate-300">
+          <p class="mt-4 max-w-lg text-sm text-slate-300 sm:mt-6 sm:text-base">
             GeoShield combines the power of AI, GIS and satellite technology to help you predict,
             monitor and mitigate natural disasters.
           </p>
@@ -77,7 +77,7 @@ const features = [
         <img
           src="/features-globe.jpg"
           alt="Earth protected by the GeoShield emblem"
-          class="mx-auto w-full max-w-xl rounded-3xl"
+          class="mx-auto w-full max-w-[16rem] rounded-3xl sm:max-w-md lg:max-w-xl"
           :style="{
             maskImage: 'radial-gradient(ellipse at center, black 55%, transparent 100%)',
             WebkitMaskImage: 'radial-gradient(ellipse at center, black 55%, transparent 100%)',
@@ -88,27 +88,27 @@ const features = [
 
     <!-- Feature cards -->
     <section class="mx-auto max-w-7xl px-6 pb-12">
-      <div class="grid gap-6 md:grid-cols-2">
+      <div class="grid grid-cols-2 gap-3 sm:gap-6">
         <article
           v-for="f in features"
           :key="f.title"
-          class="glass-card p-6 transition hover:border-brand/40 hover:shadow-glow"
+          class="glass-card p-4 transition hover:border-brand/40 hover:shadow-glow sm:p-6"
         >
-          <div class="flex items-start gap-4">
-            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-brand/40" :class="f.color">
-              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand/40 sm:h-14 sm:w-14" :class="f.color">
+              <svg class="h-6 w-6 sm:h-7 sm:w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path :d="f.icon" />
               </svg>
             </div>
             <div>
-              <h2 class="text-xl font-semibold text-white">{{ f.title }}</h2>
-              <p class="mt-2 text-sm text-slate-300">{{ f.text }}</p>
+              <h2 class="text-base font-semibold text-white sm:text-xl">{{ f.title }}</h2>
+              <p class="mt-1 text-xs text-slate-300 sm:mt-2 sm:text-sm">{{ f.text }}</p>
             </div>
           </div>
 
-          <ul class="mt-5 space-y-2">
-            <li v-for="p in f.points" :key="p" class="flex items-center gap-3 text-sm text-slate-200">
+          <ul class="mt-3 space-y-1.5 sm:mt-5 sm:space-y-2">
+            <li v-for="p in f.points" :key="p" class="flex items-center gap-2 text-xs text-slate-200 sm:gap-3 sm:text-sm">
               <span class="flex h-4 w-4 items-center justify-center rounded-full bg-brand text-[10px] font-bold text-navy-950">✓</span>
               {{ p }}
             </li>
@@ -118,8 +118,8 @@ const features = [
     </section>
 
     <!-- Bottom banner -->
-    <section class="mx-auto max-w-7xl px-6 pb-20">
-      <div class="glass-card flex flex-col items-center justify-between gap-6 overflow-hidden p-8 md:flex-row">
+    <section class="mx-auto max-w-7xl px-6 pb-10 lg:pb-20">
+      <div class="glass-card flex flex-col items-center justify-between gap-5 overflow-hidden p-5 sm:p-8 md:flex-row">
         <div class="flex items-center gap-5">
           <span class="text-4xl text-brand">🌱</span>
           <div>

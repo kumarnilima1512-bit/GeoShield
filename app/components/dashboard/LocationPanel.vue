@@ -5,6 +5,11 @@ type PlaceType = (typeof places)[number]
 
 // ----- Tabs -----
 const tab = ref<'search' | 'map' | 'coords'>('search')
+// Tells the map that clicks should pick a location
+const pickMode = useState('dash-pick', () => false)
+watch(tab, (t) => (pickMode.value = t === 'map'), { immediate: true })
+onBeforeUnmount(() => (pickMode.value = false))
+
 const tabs = [
   { id: 'search', label: 'Search', icon: 'M21 21l-4.3-4.3 M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z' },
   { id: 'map', label: 'Map Click', icon: 'M5 3l14 7-6 2-2 6z' },
@@ -131,7 +136,7 @@ const rows = computed(() => {
 
     <!-- Map click tab -->
     <p v-else-if="tab === 'map'" class="rounded-xl border border-dashed border-white/20 p-4 text-sm text-slate-300">
-      Click any point on the map to pick it. <span class="text-slate-400">(We'll connect this in the map step.)</span>
+      Now click any point on the map to select it.
     </p>
 
     <!-- Coordinates tab -->

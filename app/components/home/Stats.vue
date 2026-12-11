@@ -42,18 +42,18 @@ const stats = [
 
 <template>
   <section class="mx-auto max-w-7xl px-6">
-    <div class="glass-card grid gap-6 p-6 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-white/10">
-      <div v-for="stat in stats" :key="stat.label" class="flex items-center gap-4 lg:px-4">
-        <!-- Icon -->
-        <svg class="h-10 w-10 shrink-0" :class="stat.color" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+<div class="glass-card grid grid-cols-2 gap-4 p-4 sm:gap-6 sm:p-6 lg:grid-cols-4 lg:divide-x lg:divide-white/10">
+<div v-for="stat in stats" :key="stat.label" class="flex items-center gap-2 sm:gap-4 lg:px-4">
+          <!-- Icon -->
+       <svg class="h-7 w-7 shrink-0 sm:h-10 sm:w-10" :class="stat.color">
           <path :d="stat.icon" />
         </svg>
 
         <div class="min-w-0 flex-1">
           <p class="text-xs text-slate-300">{{ stat.label }}</p>
-          <p class="text-2xl font-bold text-white">
+          <p class="text-lg font-bold text-white sm:text-2xl">
             {{ stat.value }}
-            <span v-if="stat.change" class="ml-1 text-xs font-medium" :class="stat.changeColor">
+            <span v-if="stat.change" class="ml-1 text-[10px] font-medium sm:text-xs" :class="stat.changeColor">
               {{ stat.change }}
             </span>
           </p>
