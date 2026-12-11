@@ -57,6 +57,14 @@ const strip = [
           <p v-else-if="error" class="mt-1 text-amber-300">{{ error }}</p>
           <p v-else class="mt-1 text-slate-400">No prediction yet. Click "Analyse &amp; Predict".</p>
         </div>
+                <!-- Result cards -->
+        <div class="grid gap-6 md:grid-cols-2 2xl:grid-cols-3">
+          <DashboardRiskGauge />
+          <DashboardRiskInsights />
+          <div class="md:col-span-2 2xl:col-span-1">
+            <DashboardForecastTrend />
+          </div>
+        </div>
       </div>
     </div>
 
