@@ -26,7 +26,7 @@ const quickLinks = [
 
 // Add more only when you have real links
 const socials = [
-  { label: 'GitHub', short: 'GH', href: 'https://github.com/kumarbackened1512-bit/GeoShield' },
+  { label: 'GitHub', short: 'GH', href: 'https://github.com/kumarbackenedit/GeoShield' },
 ]
 
 // ---------------- Form ----------------
@@ -59,7 +59,7 @@ async function submit() {
 
   status.value = 'sending'
   try {
-    // backened's backend: POST /api/contact (see the notes for what it receives)
+    // backenedbackenedPOST /api/contact (see the notes for what it receives)
     await $fetch('/api/contact', {
       method: 'POST',
       timeout: 15000,

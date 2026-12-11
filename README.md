@@ -62,7 +62,7 @@ GeoShield/
 
 ```bash
 # Clone the repository
-git clone < https://github.com/kumarbackened1512-bit/GeoShield >
+git clone < https://github.com/kumarbackenedit/GeoShield >
 
 # Navigate to the project
 cd GeoShield

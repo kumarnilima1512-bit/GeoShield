@@ -34,7 +34,7 @@ export function useDashboard() {
     analysing.value = true
     error.value = ''
     try {
-      // backened / model team: this is the ONE place that talks to the backend.
+      //  team: this is the ONE place that talks to the backend.
       const data = await $fetch<RiskResult>('/api/predict', {
         method: 'POST',
         body: {
