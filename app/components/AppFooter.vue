@@ -39,7 +39,7 @@ const year = new Date().getFullYear()
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <path d="m3 7 9 6 9-6" />
             </svg>
-            <a href="mailto:geoshield@example.com" class="hover:text-brand">geoshield@example.com</a>
+            <a href="mailto:geoshield@research.in" class="hover:text-brand">geoshield@research.in</a>
           </li>
           <li class="flex items-center gap-3">
             <svg class="h-5 w-5 text-slate-400" fill="currentColor" viewBox="0 0 24 24">
