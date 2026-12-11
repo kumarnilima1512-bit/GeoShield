@@ -1,14 +1,25 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'auth' }) // use the blank layout, with no header or footer
+// 'guest' middleware (app/middleware/guest.ts) sends already logged-in users to /dashboard
+definePageMeta({ layout: 'auth', middleware: 'guest' })
 useHead({ title: 'Login | GeoShield' })
 
-const { login } = useAuth()
+const route = useRoute()
+const { fetch: refreshSession } = useUserSession()
+
 const email = ref('')
 const password = ref('')
-const remember = ref(false)
+const remember = ref(false) 
 const showPassword = ref(false)
 const loading = ref(false)
-const error = ref('')
+
+// Show a message when the Google flow sends the user back here with ?error=...
+const error = ref(
+  route.query.error === 'google_failed'
+    ? 'Google sign-in failed. Please try again.'
+    : route.query.error === 'google_unverified'
+      ? 'Your Google email address is not verified.'
+      : ''
+)
 
 // The three bullet points on the left side
 const perks = [
@@ -30,14 +41,20 @@ async function handleLogin() {
   }
 
   loading.value = true
-
-  // TODO  replace this block with the real backend call, for example:
-  // const res = await $fetch('/api/login', { method: 'POST', body: { email: email.value, password: password.value } })
-  await new Promise((resolve) => setTimeout(resolve, 800)) // fake delay for now
-  loading.value = false
-
-    login({ name: email.value.split('@')[0], email: email.value })
-  await navigateTo('/dashboard')
+  try {
+    // Calls server/api/auth/login.post.ts, which checks the password and sets the session cookie
+    await $fetch('/api/auth/login', {
+      method: 'POST',
+      body: { email: email.value, password: password.value },
+    })
+    // Reload the session in the browser so useUserSession() knows the user is logged in
+    await refreshSession()
+    await navigateTo('/dashboard')
+  } catch (e: any) {
+    error.value = e?.data?.statusMessage || e?.statusMessage || 'Login failed. Please try again.'
+  } finally {
+    loading.value = false
+  }
 }
 </script>
 
@@ -45,11 +62,14 @@ async function handleLogin() {
   <main class="relative min-h-screen overflow-hidden">
     <!-- ===== Background ===== -->
     <div class="pointer-events-none absolute inset-0">
-      <div class="absolute inset-0 bg-[linear-gradient(135deg,#0b3b2e,#07111f)] bg-[url('/about-landscape.jpg')] bg-cover bg-center"></div>
+      <!-- Fallback gradient, visible only if the image fails to load -->
+      <div class="absolute inset-0 bg-[linear-gradient(135deg,#0b3b2e,#07111f)]"></div>
+      <!-- Landscape photo on top of the gradient -->
+      <div class="absolute inset-0 bg-[url('/about-landscape.jpg')] bg-cover bg-center"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-navy-950/85 via-navy-950/55 to-navy-950/90"></div>
       <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-navy-950/80"></div>
 
-            <!-- Earth horizon at the bottom: fades out at the top and right so it blends into the page -->
+      <!-- Earth horizon at the bottom: fades out at the top and right so it blends into the page -->
       <img
         src="/earth-horizon.jpg"
         alt=""
@@ -199,9 +219,8 @@ async function handleLogin() {
               <span class="h-px flex-1 bg-white/15"></span>
             </div>
 
-            <!-- Google -->
-            <button
-              type="button"
+            <a
+              href="/auth/google"
               class="flex w-full items-center justify-center gap-3 rounded-full bg-white py-3.5 font-semibold text-slate-800 transition hover:bg-slate-100"
             >
               <svg class="h-5 w-5" viewBox="0 0 48 48">
@@ -211,7 +230,7 @@ async function handleLogin() {
                 <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.1-5.5c-2 1.4-4.6 2.3-8.8 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z" />
               </svg>
               Continue with Google
-            </button>
+            </a>
           </form>
 
           <p class="mt-6 text-center text-sm text-slate-300">
