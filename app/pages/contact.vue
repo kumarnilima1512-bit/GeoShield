@@ -3,7 +3,7 @@ useHead({ title: 'Contact | GeoShield' })
 
 // TODO (team): replace these with the project's REAL details, or delete what you don't have
 const info = [
-  { title: 'Our Office', lines: ['Salt Lake Electronics Complex,', 'Kolkata – 700091, West Bengal, India'],
+  { title: 'Our Office', lines: ['Dr. Sudhir Chandra Sur Institute Of Technology & Sports Complex,', 'Kolkata – 700074, West Bengal, India'],
     icon: 'M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
   { title: 'Email Us', lines: ['geoshield@research.in'],
     icon: 'M3 5h18v14H3z M3 7l9 6 9-6' },
