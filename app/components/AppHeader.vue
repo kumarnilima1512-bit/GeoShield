@@ -70,7 +70,9 @@ const menuOpen = ref(false)
     </div>
 
     <!-- Mobile menu -->
-    <nav v-if="menuOpen" class="flex flex-col gap-1 border-t border-white/10 px-6 pb-4 lg:hidden">
+       <!-- Mobile menu -->
+    <nav v-if="menuOpen" class="flex flex-col gap-1 border-t border-white/10 px-6 pb-5 lg:hidden">
+      <!-- The page links (this loop only draws the links) -->
       <NuxtLink
         v-for="link in links"
         :key="link.to"
@@ -80,10 +82,17 @@ const menuOpen = ref(false)
         @click="menuOpen = false"
       >
         {{ link.label }}
-              <NuxtLink v-if="!isLoggedIn" to="/login" class="py-3 font-semibold text-brand" @click="menuOpen = false">
-        Login / Sign Up
       </NuxtLink>
-      </NuxtLink>
+
+      <!-- Login / Sign Up: OUTSIDE the loop, so it appears once, at the bottom -->
+      <div v-if="!isLoggedIn" class="mt-3 grid grid-cols-2 gap-3 border-t border-white/10 pt-4">
+        <NuxtLink to="/login" class="btn-outline justify-center !py-2.5 text-sm" @click="menuOpen = false">
+          Login
+        </NuxtLink>
+        <NuxtLink to="/register" class="btn-primary justify-center !py-2.5 text-sm" @click="menuOpen = false">
+          Sign Up
+        </NuxtLink>
+      </div>
     </nav>
   </header>
 </template>
