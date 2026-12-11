@@ -1,5 +1,6 @@
 <script setup lang="ts">
-const { initials, logout } = useAuth()
+const { initials } = useAuth()
+const { logout, loggingOut } = useLogout()
 const sidebarOpen = ref(false)
 </script>
 
@@ -55,7 +56,18 @@ const sidebarOpen = ref(false)
                         <span class="flex h-10 w-10 items-center justify-center rounded-full border border-brand/50 bg-navy-800 text-sm font-semibold text-white">
               {{ initials }}
             </span>
-            <button class="text-sm text-slate-300 hover:text-white" @click="logout">Logout</button>
+            <button
+                type="button"
+                :disabled="loggingOut"
+                aria-label="Logout"
+                class="flex items-center gap-2 rounded-full border border-white/20 bg-navy-900/70 px-3 py-2.5 text-sm font-semibold text-white transition hover:border-red-400 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-70 sm:px-5"
+                @click="logout"
+              >
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4 M16 17l5-5-5-5 M21 12H9" />
+                </svg>
+                <span class="hidden sm:inline">{{ loggingOut ? 'Logging out…' : 'Logout' }}</span>
+              </button>
           </div>
         </div>
 
