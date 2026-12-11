@@ -1,3 +1,6 @@
+<script setup lang="ts">
+const demoOpen = ref(false)
+</script>
 <template>
   <section class="relative overflow-hidden">
            <!-- Deep-space background that fades into the page -->
@@ -33,7 +36,11 @@
             Explore Dashboard
             <span aria-hidden="true">→</span>
           </NuxtLink>
-          <button class="btn-outline justify-center !px-4 text-sm sm:!px-6 sm:text-base">
+                    <button
+            type="button"
+            class="btn-outline justify-center !px-4 text-sm sm:!px-6 sm:text-base"
+            @click="demoOpen = true"
+          >
             <span aria-hidden="true">▷</span>
             Watch Demo
           </button>
@@ -57,5 +64,6 @@
         </div> -->
       </div>
     </div>
+        <HomeDemoModal v-model="demoOpen" />
   </section>
 </template>
