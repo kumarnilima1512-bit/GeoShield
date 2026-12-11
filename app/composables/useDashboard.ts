@@ -4,6 +4,7 @@ type PlaceType = ReturnType<typeof usePlaces>[number]
 type RiskResult = {
   probability: number // 0 to 100
   level: string // 'Low' | 'Moderate' | 'High' | 'Very High'
+  zones?: any // OPTIONAL: GeoJSON of risk areas from the model (see note to Nilima below)
 }
 
 export function useDashboard() {
