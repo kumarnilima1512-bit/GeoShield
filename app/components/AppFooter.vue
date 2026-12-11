@@ -7,7 +7,7 @@ const year = new Date().getFullYear()
 
 <template>
   <footer class="border-t border-white/10 bg-navy-900">
-    <div class="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:grid-cols-2 lg:grid-cols-4">
+    <div class="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-6 py-8 lg:grid-cols-4 lg:gap-10 lg:py-12">
       <!-- Brand -->
       <div>   <NuxtLink to="/" class="inline-flex items-center gap-3" aria-label="GeoShield home">
           <img src="/logo-full.jpg" alt="GeoShield" class="h-12 w-auto" />
@@ -33,8 +33,8 @@ const year = new Date().getFullYear()
       <!-- Contact -->
       <div>
         <h3 class="mb-4 text-sm font-semibold text-white">Connect With Us</h3>
-        <ul class="space-y-3 text-sm text-slate-300">
-          <li class="flex items-center gap-3">
+<ul class="space-y-3 text-xs text-slate-300 sm:text-sm">
+            <li class="flex items-center gap-3">
             <svg class="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <path d="m3 7 9 6 9-6" />
@@ -51,7 +51,7 @@ const year = new Date().getFullYear()
               href="https://github.com/kumarnilima1512-bit/GeoShield"
               target="_blank"
               rel="noopener"
-              class="hover:text-brand"
+              class="break-all hover:text-brand"
             >
               GitHub
             </a>

@@ -29,7 +29,7 @@ const features = [
 </script>
 
 <template>
-  <section class="mx-auto max-w-7xl px-6 py-20">
+  <section class="mx-auto max-w-7xl px-6 py-10 sm:py-16 lg:py-20">
     <!-- Heading -->
     <div class="text-center">
       <p class="flex items-center justify-center gap-4 text-sm font-semibold text-brand">
@@ -41,14 +41,14 @@ const features = [
     </div>
 
     <!-- Cards -->
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6 lg:grid-cols-4">
       <div
         v-for="feature in features"
         :key="feature.title"
-        class="glass-card p-6 text-center transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-glow"
+        class="glass-card p-4 text-center transition sm:p-6 hover:-translate-y-1 hover:border-brand/40 hover:shadow-glow"
       >
         <svg
-          class="mx-auto h-12 w-12"
+          class="mx-auto h-9 w-9 sm:h-12 sm:w-12"
           :class="feature.color"
           viewBox="0 0 24 24"
           fill="none"
@@ -59,8 +59,8 @@ const features = [
         >
           <path :d="feature.icon" />
         </svg>
-        <h3 class="mt-4 text-lg font-semibold text-white">{{ feature.title }}</h3>
-        <p class="mt-2 text-sm text-slate-400">{{ feature.text }}</p>
+        <h3 class="mt-3 text-sm font-semibold text-white sm:mt-4 sm:text-lg">{{ feature.title }}</h3>
+        <p class="mt-1 text-xs text-slate-400 sm:mt-2 sm:text-sm">{{ feature.text }}</p>
       </div>
     </div>
   </section>

@@ -9,32 +9,31 @@
       <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-navy-950"></div>
     </div>
 
-    <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:py-24">
-      <!-- Left: text -->
+<div class="relative mx-auto grid max-w-7xl items-center gap-4 px-6 py-8 sm:py-12 lg:grid-cols-2 lg:gap-12 lg:py-24">      <!-- Left: text -->
       <div>
         <p class="text-xs font-semibold tracking-[0.2em] text-brand">
           AI-POWERED • GIS-DRIVEN • DISASTER READY
         </p>
 
-        <h1 class="mt-4 text-5xl font-extrabold leading-tight text-white md:text-7xl">
+        <h1 class="mt-3 text-4xl font-extrabold leading-tight text-white sm:text-5xl md:text-7xl">
           Predict. Protect.
           <span class="text-brand">Preserve.</span>
         </h1>
         <div class="mt-2 h-1 w-56 rounded-full bg-gradient-to-r from-brand to-transparent"></div>
 
-        <h2 class="mt-8 text-2xl font-semibold text-white md:text-3xl">
+        <h2 class="mt-5 text-xl font-semibold text-white sm:text-2xl md:text-3xl lg:mt-8">
           AI-Powered Watershed &amp; Early Disaster Warning System.
         </h2>
         <p class="mt-4 max-w-md text-slate-300">
           Monitor. Analyze. Alert — for a safer, greener and more resilient tomorrow.
         </p>
 
-        <div class="mt-8 flex flex-wrap gap-4">
-          <NuxtLink to="/dashboard" class="btn-primary">
+        <div class="mt-6 grid grid-cols-2 gap-3 sm:flex sm:gap-4 lg:mt-8">
+  <NuxtLink to="/dashboard" class="btn-primary justify-center !px-4 text-sm sm:!px-6 sm:text-base">
             Explore Dashboard
             <span aria-hidden="true">→</span>
           </NuxtLink>
-          <button class="btn-outline">
+          <button class="btn-outline justify-center !px-4 text-sm sm:!px-6 sm:text-base">
             <span aria-hidden="true">▷</span>
             Watch Demo
           </button>
@@ -44,7 +43,9 @@
             <!-- Right: real 3D Earth -->
       <div class="relative mx-auto h-80 w-80 sm:h-[26rem] sm:w-[26rem] lg:h-[34rem] lg:w-[34rem]">
               <!-- Right: globe -->
-      <HomeGlobe />
+      <div class="mx-auto w-full max-w-[15rem] sm:max-w-sm lg:max-w-none">
+  <HomeGlobe />
+</div>
 
         <!-- Landslide risk badge -->
         <!-- <div class="glass-card pointer-events-none absolute right-0 top-4 flex items-center gap-3 px-4 py-3">

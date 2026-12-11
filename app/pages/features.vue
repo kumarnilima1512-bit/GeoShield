@@ -118,7 +118,7 @@ const features = [
     </section>
 
     <!-- Bottom banner -->
-    <section class="mx-auto max-w-7xl px-6 pb-20">
+    <section class="mx-auto max-w-7xl px-6 pb-10 lg:pb-20">
       <div class="glass-card flex flex-col items-center justify-between gap-6 overflow-hidden p-8 md:flex-row">
         <div class="flex items-center gap-5">
           <span class="text-4xl text-brand">🌱</span>

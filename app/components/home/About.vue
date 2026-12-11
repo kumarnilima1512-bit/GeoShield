@@ -23,7 +23,7 @@ const pillars = [
   <section class="border-t border-white/10 bg-navy-900">
     <div class="mx-auto grid max-w-7xl items-center lg:grid-cols-2">
       <!-- Left: photo with a curved edge -->
-      <div class="h-64 overflow-hidden lg:h-full lg:min-h-[20rem] lg:rounded-r-[8rem]">
+      <div class="h-64 overflow-hidden lg:h-full lg:min-h-[14rem] sm:min-h-[20rem] lg:rounded-r-[8rem]">
         <img
           src="/about-landslide.jpg"
           alt="Landslide on a forested mountain slope"

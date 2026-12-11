@@ -9,7 +9,7 @@ const legend = [
 </script>
 
 <template>
-  <section class="mx-auto max-w-7xl px-6 pb-20">
+  <section class="mx-auto max-w-7xl px-6 pb-10 lg:pb-20">
     <div class="grid items-center gap-10 lg:grid-cols-[1fr_2fr]">
       <!-- Left: text -->
       <div>
@@ -17,11 +17,11 @@ const legend = [
           REAL-TIME MONITORING
           <span class="h-px w-16 bg-brand/40"></span>
         </p>
-        <h2 class="mt-3 text-4xl font-bold text-white">Interactive Risk Map</h2>
+        <h2 class="mt-3 text-3xl font-bold text-white sm:text-4xl">Interactive Risk Map</h2>
         <p class="mt-4 text-slate-300">
           Explore disaster risk across regions with our dynamic GIS dashboard.
         </p>
-        <NuxtLink to="/dashboard" class="btn-primary mt-8">
+        <NuxtLink to="/dashboard" class="btn-primary mt-5 sm:mt-8">
           View Live Map
           <span aria-hidden="true">→</span>
         </NuxtLink>
@@ -31,7 +31,7 @@ const legend = [
       <div class="glass-card grid gap-4 p-3 md:grid-cols-[2fr_1fr]">
         <!-- Map placeholder -->
         <div
-          class="relative min-h-[20rem] overflow-hidden rounded-xl
+          class="relative min-h-[14rem] sm:min-h-[20rem] overflow-hidden rounded-xl
                  bg-[radial-gradient(circle_at_40%_40%,#134e4a_0%,#0c2a4a_60%,#07111f_100%)]"
         >
           <!-- risk blobs -->
