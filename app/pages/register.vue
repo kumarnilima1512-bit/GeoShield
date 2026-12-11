@@ -48,7 +48,7 @@ async function handleRegister() {
 
   loading.value = true
 
-  // TODO (Nilima): replace this block with the real backend call, for example:
+  // TODO (backend work): replace this block with the real backend call, for example:
   // await $fetch('/api/register', { method: 'POST', body: { name: form.name, email: form.email, password: form.password } })
   await new Promise((resolve) => setTimeout(resolve, 900)) // fake delay for now
   loading.value = false

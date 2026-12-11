@@ -48,7 +48,7 @@ const year = new Date().getFullYear()
               />
             </svg>
             <a
-              href="https://github.com/kumarnilima1512-bit/GeoShield"
+              href="https://github.com/kumarbackend work1512-bit/GeoShield"
               target="_blank"
               rel="noopener"
               class="break-all hover:text-brand"
