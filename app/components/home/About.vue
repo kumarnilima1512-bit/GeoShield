@@ -23,7 +23,7 @@ const pillars = [
   <section class="border-t border-white/10 bg-navy-900">
     <div class="mx-auto grid max-w-7xl items-center lg:grid-cols-2">
       <!-- Left: photo with a curved edge -->
-      <div class="h-64 overflow-hidden lg:h-full lg:min-h-[14rem] sm:min-h-[20rem] lg:rounded-r-[8rem]">
+      <div class="h-40 overflow-hidden sm:h-56 lg:h-full lg:min-h-[22rem] lg:rounded-r-[8rem]">
         <img
           src="/about-landslide.jpg"
           alt="Landslide on a forested mountain slope"
@@ -32,7 +32,7 @@ const pillars = [
       </div>
 
       <!-- Right: text -->
-      <div class="px-6 py-12 lg:px-16">
+      <div class="px-6 py-8 lg:px-16 lg:py-12">
         <h2 class="text-3xl font-bold text-white md:text-4xl">
           About <span class="text-brand">GeoShield</span>
         </h2>
@@ -43,12 +43,12 @@ const pillars = [
           more resilient future.
         </p>
 
-        <div class="mt-8 flex flex-wrap items-center gap-6">
-          <ul class="flex flex-wrap gap-6 sm:divide-x sm:divide-white/10">
+        <div class="mt-5 flex flex-wrap items-center gap-4 sm:mt-8 sm:gap-6">
+          <ul class="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:gap-0 sm:divide-x sm:divide-white/10">
             <li
               v-for="p in pillars"
               :key="p.label"
-              class="flex flex-col items-center gap-2 text-xs text-slate-300 sm:px-6 sm:first:pl-0"
+              class="flex flex-col items-center gap-2 text-center text-xs text-slate-300 sm:px-6 sm:first:pl-0"
             >
               <svg
                 class="h-7 w-7"

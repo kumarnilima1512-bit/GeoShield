@@ -37,22 +37,22 @@ const reasons = [
       />
     </div>
 
-    <div class="relative mx-auto max-w-7xl px-6 py-16">
+    <div class="relative mx-auto max-w-7xl px-6 py-8 sm:py-16">
       <!-- Top: text -->
       <div class="max-w-2xl">
         <span class="inline-flex items-center gap-2 rounded-full border border-brand/40 px-4 py-2 text-sm text-white">
           <span class="text-brand">⛨</span> About GeoShield
         </span>
 
-        <h1 class="mt-8 text-5xl font-extrabold text-white md:text-7xl">
+        <h1 class="mt-5 text-4xl font-extrabold text-white sm:mt-8 sm:text-5xl md:text-7xl">
           About <span class="bg-gradient-to-r from-brand to-brand-teal bg-clip-text text-transparent">GeoShield</span>
         </h1>
-        <p class="mt-6 text-2xl italic leading-snug text-slate-200 md:text-3xl">
+        <p class="mt-4 text-xl italic leading-snug text-slate-200 sm:mt-6 sm:text-2xl md:text-3xl">
           Harnessing the power of AI and GIS for a safer, more resilient tomorrow.
         </p>
         <div class="mt-6 h-1 w-40 rounded-full bg-gradient-to-r from-brand-teal to-transparent"></div>
 
-        <p class="mt-8 text-slate-300">
+        <p class="mt-5 text-sm text-slate-300 sm:mt-8 sm:text-base">
           <span class="font-semibold text-white">GeoShield</span> is an AI-powered platform designed to
           predict and mitigate natural disasters, with a special focus on landslides, floods, and
           watershed management. By leveraging satellite data, GIS technology, and machine learning,
@@ -61,7 +61,7 @@ const reasons = [
       </div>
 
       <!-- Chips -->
-      <div class="mt-10 grid max-w-2xl grid-cols-2 gap-4 sm:grid-cols-4">
+      <div class="mt-6 grid max-w-2xl grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-4 sm:gap-4">
         <div v-for="c in chips" :key="c.label" class="glass-card flex flex-col items-center gap-3 p-4 text-center">
           <svg class="h-8 w-8" :class="c.color" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -72,28 +72,28 @@ const reasons = [
       </div>
 
       <!-- Bottom: mission, vision, why -->
-      <div class="mt-12 grid items-center gap-8 lg:grid-cols-[1fr_1fr_1fr]">
-        <div class="glass-card p-6">
-          <h3 class="flex items-center gap-3 text-xl font-semibold text-white">
+      <div class="mt-8 grid grid-cols-2 items-start gap-3 sm:gap-6 lg:mt-12 lg:grid-cols-3 lg:items-center lg:gap-8">
+        <div class="glass-card p-4 sm:p-6">
+          <h3 class="flex items-center gap-2 text-base font-semibold text-white sm:gap-3 sm:text-xl">
             <span class="text-2xl text-brand">◎</span> Our Mission
           </h3>
-          <p class="mt-4 text-sm text-slate-300">
+          <p class="mt-3 text-xs text-slate-300 sm:mt-4 sm:text-sm">
             To empower communities with intelligent insights and early warnings for disaster
             preparedness and sustainable management of natural resources.
           </p>
         </div>
 
-        <div class="glass-card p-6">
-          <h3 class="flex items-center gap-3 text-xl font-semibold text-white">
+        <div class="glass-card p-4 sm:p-6">
+          <h3 class="flex items-center gap-2 text-base font-semibold text-white sm:gap-3 sm:text-xl">
             <span class="text-2xl text-sky-400">◉</span> Our Vision
           </h3>
-          <p class="mt-4 text-sm text-slate-300">
+          <p class="mt-3 text-xs text-slate-300 sm:mt-4 sm:text-sm">
             A disaster-resilient world where technology and nature coexist for a safer, greener
             and more sustainable future.
           </p>
         </div>
 
-        <div class="lg:pl-6">
+        <div class="col-span-2 lg:col-span-1 lg:pl-6">
           <h3 class="flex items-center gap-4 text-2xl font-bold text-white">
             <span class="hidden h-px w-10 bg-white/40 sm:block"></span>
             Why <span class="text-brand">GeoShield</span>?
