@@ -2,10 +2,20 @@
 definePageMeta({ layout: 'auth' }) // blank layout, no header or footer
 useHead({ title: 'Sign Up | GeoShield' })
 
+const { fetch: refreshSession } = useUserSession()
+
 const form = reactive({ name: '', email: '', password: '', confirm: '' })
 const show = reactive({ password: false, confirm: false })
 const loading = ref(false)
 const error = ref('')
+const notice = ref('') // success messages, for example "A new code has been sent"
+
+// Sign up has two steps: 'form' (enter details) and 'otp' (enter the emailed code)
+const step = ref<'form' | 'otp'>('form')
+const pendingEmail = ref('') // the email the code was sent to (normalized by the server)
+const otp = ref('')
+const resendIn = ref(0) // seconds left before "Resend code" is allowed
+let countdownTimer: ReturnType<typeof setInterval> | null = null
 
 // The four input fields. To add a field, add one more line here.
 const fields = [
@@ -26,14 +36,41 @@ const perks = [
   { text: 'Save your predictions & track history', icon: 'M5 20V10 M12 20V4 M19 20v-7' },
 ]
 
+// Reads the message the server sent with createError({ statusMessage })
+function getErrorMessage(err: unknown, fallback: string): string {
+  const e = err as {
+    data?: { statusMessage?: string; message?: string }
+    statusMessage?: string
+  }
+  return e?.data?.statusMessage || e?.data?.message || e?.statusMessage || fallback
+}
+
+function startCountdown(seconds: number) {
+  if (countdownTimer) clearInterval(countdownTimer)
+  resendIn.value = seconds
+  countdownTimer = setInterval(() => {
+    resendIn.value = Math.max(0, resendIn.value - 1)
+    if (resendIn.value === 0 && countdownTimer) {
+      clearInterval(countdownTimer)
+      countdownTimer = null
+    }
+  }, 1000)
+}
+
+onBeforeUnmount(() => {
+  if (countdownTimer) clearInterval(countdownTimer)
+})
+
+// Step 1: validate the form, then ask the server to email a code
 async function handleRegister() {
   error.value = ''
+  notice.value = ''
 
   if (!form.name.trim() || !form.email || !form.password || !form.confirm) {
     error.value = 'Please fill in all the fields.'
     return
   }
-  if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+  if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) {
     error.value = 'Please enter a valid email address.'
     return
   }
@@ -47,13 +84,79 @@ async function handleRegister() {
   }
 
   loading.value = true
+  try {
+    const res = await $fetch<{ ok: boolean; email: string; resendAfter: number }>('/api/auth/register', {
+      method: 'POST',
+      body: { name: form.name.trim(), email: form.email.trim(), password: form.password },
+    })
+    pendingEmail.value = res.email
+    otp.value = ''
+    step.value = 'otp'
+    startCountdown(res.resendAfter)
+  } catch (err) {
+    error.value = getErrorMessage(err, 'Something went wrong. Please try again.')
+  } finally {
+    loading.value = false
+  }
+}
 
-  // TODO (backenedlace this block with the real backend call, for example:
-  // await $fetch('/api/register', { method: 'POST', body: { name: form.name, email: form.email, password: form.password } })
-  await new Promise((resolve) => setTimeout(resolve, 900)) // fake delay for now
-  loading.value = false
+// Keep only digits in the code box, max 6
+function onOtpInput(event: Event) {
+  otp.value = (event.target as HTMLInputElement).value.replace(/\D/g, '').slice(0, 6)
+}
 
-  await navigateTo('/login')
+// Step 2: send the code; the server creates the account and logs the user in
+async function handleVerify() {
+  error.value = ''
+  notice.value = ''
+
+  if (!/^\d{6}$/.test(otp.value)) {
+    error.value = 'Please enter the 6-digit code.'
+    return
+  }
+
+  loading.value = true
+  try {
+    await $fetch('/api/auth/verify-otp', {
+      method: 'POST',
+      body: { email: pendingEmail.value, code: otp.value },
+    })
+    await refreshSession() // load the new session into the app
+    await navigateTo('/')
+  } catch (err) {
+    error.value = getErrorMessage(err, 'Could not verify the code. Please try again.')
+  } finally {
+    loading.value = false
+  }
+}
+
+async function handleResend() {
+  if (resendIn.value > 0 || loading.value) return
+  error.value = ''
+  notice.value = ''
+
+  loading.value = true
+  try {
+    const res = await $fetch<{ ok: boolean; resendAfter: number }>('/api/auth/resend-otp', {
+      method: 'POST',
+      body: { email: pendingEmail.value },
+    })
+    otp.value = ''
+    notice.value = 'A new code has been sent to your email.'
+    startCountdown(res.resendAfter)
+  } catch (err) {
+    error.value = getErrorMessage(err, 'Could not resend the code. Please try again.')
+  } finally {
+    loading.value = false
+  }
+}
+
+// Go back to the form to fix the email or other details
+function backToForm() {
+  step.value = 'form'
+  otp.value = ''
+  error.value = ''
+  notice.value = ''
 }
 </script>
 
@@ -61,7 +164,11 @@ async function handleRegister() {
   <main class="relative min-h-screen overflow-hidden">
     <!-- ===== Background ===== -->
     <div class="pointer-events-none absolute inset-0">
-      <div class="absolute inset-0 bg-[linear-gradient(135deg,#0b3b2e,#07111f)] bg-[url('/about-landscape.jpg')] bg-cover bg-center"></div>
+      <!-- Photo on top, gradient underneath as a fallback while the photo loads -->
+      <div
+        class="absolute inset-0 bg-cover bg-center"
+        style="background-image: url('/about-landscape.jpg'), linear-gradient(135deg, #0b3b2e, #07111f)"
+      ></div>
       <div class="absolute inset-0 bg-gradient-to-r from-navy-950/85 via-navy-950/55 to-navy-950/90"></div>
 
       <!-- Earth horizon at the bottom, fading into the page -->
@@ -129,21 +236,37 @@ async function handleRegister() {
         </NuxtLink>
 
         <div class="rounded-3xl border border-brand/40 bg-navy-900/70 p-8 shadow-[0_0_60px_rgba(45,212,191,0.15)] backdrop-blur-md">
-          <!-- user-plus icon -->
+          <!-- Top icon: user-plus on the form step, envelope on the code step -->
           <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-brand/50 bg-navy-800/80 shadow-glow">
-            <svg class="h-9 w-9 text-brand" viewBox="0 0 24 24" fill="currentColor">
+            <svg v-if="step === 'form'" class="h-9 w-9 text-brand" viewBox="0 0 24 24" fill="currentColor">
               <circle cx="10" cy="8" r="4" />
               <path d="M2 21c0-4.4 3.6-7 8-7s8 2.6 8 7H2z" />
               <path d="M19 6v6 M16 9h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
             </svg>
+            <svg v-else class="h-9 w-9 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
           </div>
 
-          <h2 class="mt-5 text-center text-3xl font-bold text-white">
-            Sign <span class="text-brand">Up</span>
-          </h2>
-          <p class="mt-1 text-center text-sm text-slate-300">Create your account to access GeoShield</p>
+          <template v-if="step === 'form'">
+            <h2 class="mt-5 text-center text-3xl font-bold text-white">
+              Sign <span class="text-brand">Up</span>
+            </h2>
+            <p class="mt-1 text-center text-sm text-slate-300">Create your account to access GeoShield</p>
+          </template>
+          <template v-else>
+            <h2 class="mt-5 text-center text-3xl font-bold text-white">
+              Verify <span class="text-brand">Email</span>
+            </h2>
+            <p class="mt-1 text-center text-sm text-slate-300">
+              We sent a 6-digit code to
+              <span class="font-semibold text-white break-all">{{ pendingEmail }}</span>
+            </p>
+          </template>
 
-          <form class="mt-6 space-y-4" novalidate @submit.prevent="handleRegister">
+          <!-- ===== Step 1: sign up form ===== -->
+          <form v-if="step === 'form'" class="mt-6 space-y-4" novalidate @submit.prevent="handleRegister">
             <!-- The four fields, built from the list above -->
             <div v-for="f in fields" :key="f.key" class="relative">
               <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -184,7 +307,7 @@ async function handleRegister() {
               :disabled="loading"
               class="btn-primary w-full justify-center py-3.5 text-base disabled:cursor-not-allowed disabled:opacity-70"
             >
-              <span v-if="loading">Creating account…</span>
+              <span v-if="loading">Sending code…</span>
               <template v-else>
                 Create Account
                 <span aria-hidden="true">→</span>
@@ -224,7 +347,63 @@ async function handleRegister() {
             </button>
           </form>
 
-          <p class="mt-5 text-center text-xs leading-relaxed text-slate-300">
+          <!-- ===== Step 2: enter the emailed code ===== -->
+          <form v-else class="mt-6 space-y-4" novalidate @submit.prevent="handleVerify">
+            <input
+              :value="otp"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+              placeholder="••••••"
+              aria-label="6-digit verification code"
+              class="w-full rounded-xl border border-white/20 bg-navy-950/50 py-3.5 text-center text-2xl font-bold tracking-[0.6em] text-white placeholder-slate-500 outline-none transition focus:border-brand focus:ring-1 focus:ring-brand"
+              @input="onOtpInput"
+            />
+
+            <!-- Success message -->
+            <p v-if="notice" class="rounded-lg border border-brand/40 bg-brand/10 px-3 py-2 text-sm text-brand">
+              {{ notice }}
+            </p>
+
+            <!-- Error message -->
+            <p v-if="error" class="rounded-lg border border-risk-veryhigh/40 bg-risk-veryhigh/10 px-3 py-2 text-sm text-red-300">
+              {{ error }}
+            </p>
+
+            <button
+              type="submit"
+              :disabled="loading || otp.length !== 6"
+              class="btn-primary w-full justify-center py-3.5 text-base disabled:cursor-not-allowed disabled:opacity-70"
+            >
+              <span v-if="loading">Please wait…</span>
+              <template v-else>
+                Verify &amp; Create Account
+                <span aria-hidden="true">→</span>
+              </template>
+            </button>
+
+            <div class="flex items-center justify-between text-sm">
+              <button
+                type="button"
+                class="text-slate-300 transition hover:text-white"
+                :disabled="loading"
+                @click="backToForm"
+              >
+                ← Change email
+              </button>
+              <button
+                type="button"
+                class="font-semibold text-brand hover:underline disabled:cursor-not-allowed disabled:text-slate-400 disabled:no-underline"
+                :disabled="resendIn > 0 || loading"
+                @click="handleResend"
+              >
+                {{ resendIn > 0 ? `Resend code in ${resendIn}s` : 'Resend code' }}
+              </button>
+            </div>
+          </form>
+
+          <p v-if="step === 'form'" class="mt-5 text-center text-xs leading-relaxed text-slate-300">
             By signing up, you agree to our
             <a href="#" class="text-brand hover:underline">Terms of Service</a>
             and
