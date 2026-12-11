@@ -10,3 +10,13 @@ model User {
   createdAt    DateTime @default(now())
   
 }
+
+model PendingSignup {
+  email        String   @id
+  name         String
+  passwordHash String
+  otpHash      String
+  attempts     Int      @default(0)
+  expiresAt    DateTime
+  lastSentAt   DateTime
+}
