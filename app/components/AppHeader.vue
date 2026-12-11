@@ -1,11 +1,12 @@
 <script setup lang="ts">
 // Nav links: add or remove pages here and the header updates itself
+const { isLoggedIn } = useAuth()
 const links = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Features', to: '/features' },
   { label: 'Dashboard', to: '/dashboard' },
-  { label: 'Research', to: '/research' },
+  // { label: 'Research', to: '/research' },
   { label: 'Contact', to: '/contact' },
 ]
 
@@ -36,24 +37,24 @@ const menuOpen = ref(false)
         </NuxtLink>
       </nav>
 
-      <!-- Live Alerts button (desktop) -->
-      <NuxtLink
-        to="/dashboard"
-        class="hidden items-center gap-2 rounded-full border border-brand/60 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand/10 lg:flex"
-      >
-        Live Alerts
-        <span class="relative flex h-2.5 w-2.5">
-          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75"></span>
-          <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand"></span>
-        </span>
-      </NuxtLink>
+           <!-- Right side: Login / Sign Up, or Dashboard once logged in -->
+      <div class="hidden items-center gap-3 lg:flex">
+        <NuxtLink v-if="isLoggedIn" to="/dashboard" class="btn-primary !px-5 !py-2 text-sm">
+          Dashboard
+        </NuxtLink>
+        <template v-else>
+          <NuxtLink to="/login" class="text-sm font-medium text-slate-200 hover:text-white">Login</NuxtLink>
+          <NuxtLink to="/register" class="btn-primary !px-5 !py-2 text-sm">Sign Up</NuxtLink>
+        </template>
+      </div>
+      
             <!-- Login button (desktop) -->
-      <NuxtLink
+      <!-- <NuxtLink
         to="/login"
         class="hidden rounded-full border border-brand/60 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand/10 lg:block"
       >
         Login
-      </NuxtLink>
+      </NuxtLink> -->
 
       <!-- Hamburger button (mobile) -->
       <button
@@ -79,6 +80,9 @@ const menuOpen = ref(false)
         @click="menuOpen = false"
       >
         {{ link.label }}
+              <NuxtLink v-if="!isLoggedIn" to="/login" class="py-3 font-semibold text-brand" @click="menuOpen = false">
+        Login / Sign Up
+      </NuxtLink>
       </NuxtLink>
     </nav>
   </header>

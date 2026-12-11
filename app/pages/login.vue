@@ -2,6 +2,7 @@
 definePageMeta({ layout: 'auth' }) // use the blank layout, with no header or footer
 useHead({ title: 'Login | GeoShield' })
 
+const { login } = useAuth()
 const email = ref('')
 const password = ref('')
 const remember = ref(false)
@@ -35,6 +36,7 @@ async function handleLogin() {
   await new Promise((resolve) => setTimeout(resolve, 800)) // fake delay for now
   loading.value = false
 
+    login({ name: email.value.split('@')[0], email: email.value })
   await navigateTo('/dashboard')
 }
 </script>

@@ -1,8 +1,15 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'dashboard' }) // sidebar layout, no site header or footer
+definePageMeta({ layout: 'dashboard', middleware: 'auth' })// sidebar layout, no site header or footer
 useHead({ title: 'Dashboard | GeoShield' })
 
-const { place, type, result } = useDashboard()
+
+const { place, type, result, analysing, error } = useDashboard()
+
+// When the place or type changes, the old result is no longer valid
+watch([place, type], () => {
+  result.value = null
+  error.value = ''
+})
 
 const strip = [
   { text: 'Powered by Satellite Imagery & AI', icon: 'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0 M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18' },
@@ -32,10 +39,13 @@ const strip = [
       <div class="glass-card flex min-h-[24rem] flex-col items-center justify-center gap-3 p-8 text-center">
         <p class="text-sm text-slate-400">Map and result cards coming in Parts B and C</p>
         <p class="text-xl font-semibold text-white">{{ place.name }}</p>
-        <p class="text-slate-300">
+                <p v-if="analysing" class="text-slate-300">Analysing…</p>
+        <p v-else-if="result" class="text-slate-300">
           {{ type === 'landslide' ? 'Landslide' : 'Flood' }} risk:
           <span class="font-bold text-brand">{{ result.probability }}% ({{ result.level }})</span>
         </p>
+        <p v-else-if="error" class="text-amber-300">{{ error }}</p>
+        <p v-else class="text-slate-400">No prediction yet. Click "Analyse &amp; Predict".</p>
       </div>
     </div>
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { initials, logout } = useAuth()
 const sidebarOpen = ref(false)
 </script>
 
@@ -51,9 +52,10 @@ const sidebarOpen = ref(false)
               <span class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-risk-veryhigh"></span>
             </button>
             <!-- avatar: later show the logged-in user's initials -->
-            <span class="flex h-10 w-10 items-center justify-center rounded-full border border-brand/50 bg-navy-800 text-sm font-semibold text-white">
-              GS
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-brand/50 bg-navy-800 text-sm font-semibold text-white">
+              {{ initials }}
             </span>
+            <button class="text-sm text-slate-300 hover:text-white" @click="logout">Logout</button>
           </div>
         </div>
 
