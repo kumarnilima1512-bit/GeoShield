@@ -4,6 +4,7 @@ import { db } from '../../utils/db'
 import {
   OTP_RESEND_SECONDS,
   OTP_TTL_MS,
+  RESET_MARKER,
   generateOtp,
   sendOtpEmail,
 } from '../../utils/otp'
@@ -17,6 +18,14 @@ export default defineEventHandler(async (event) => {
     throw createError({
       statusCode: 400,
       statusMessage: 'No sign up in progress for this email. Please register again.',
+    })
+  }
+
+  // Password reset codes are re-sent from the forgot password page
+  if (pending.passwordHash === RESET_MARKER) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Please use the password reset page for this code.',
     })
   }
 

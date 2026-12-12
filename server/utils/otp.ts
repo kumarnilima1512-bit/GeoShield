@@ -6,6 +6,8 @@ import nodemailer from 'nodemailer'
 export const OTP_TTL_MS = 10 * 60 * 1000 // a code is valid for 10 minutes
 export const OTP_RESEND_SECONDS = 60 // minimum wait between two codes
 export const OTP_MAX_ATTEMPTS = 5 // wrong guesses allowed per code
+// Marks a PendingSignup row as a password reset (instead of a sign up or Google sign-in)
+export const RESET_MARKER = '__password_reset__'
 
 // Cryptographically secure 6-digit code
 export function generateOtp(): string {
@@ -41,7 +43,7 @@ export async function sendOtpEmail(
   to: string,
   name: string,
   code: string,
-  purpose: 'signup' | 'login' = 'signup',
+  purpose: 'signup' | 'login' | 'reset' = 'signup',
 ): Promise<void> {
   const user = process.env.SMTP_USER
   const pass = process.env.SMTP_PASS
@@ -61,20 +63,28 @@ export async function sendOtpEmail(
 
   const minutes = OTP_TTL_MS / 60000
   const safeName = escapeHtml(name)
-
-  const action = purpose === 'login' ? 'log in' : 'sign up'
+  const action =
+    purpose === 'login' ? 'log in' : purpose === 'reset' ? 'reset your password' : 'sign up'
+  const subject =
+    purpose === 'reset'
+      ? `${code} is your GeoShield password reset code`
+      : `${code} is your GeoShield verification code`
+  const intro =
+    purpose === 'reset'
+      ? 'Use this code to reset your password:'
+      : 'Use this code to verify your email address:'
 
   try {
     await transporter.sendMail({
       from: process.env.MAIL_FROM || `GeoShield <${user}>`,
       to,
-      subject: `${code} is your GeoShield verification code`,
-      text: `Hi ${name},\n\nYour GeoShield verification code is ${code}.\nIt expires in ${minutes} minutes.\n\nIf you did not try to ${action}, you can ignore this email.`,
+      subject,
+      text: `Hi ${name},\n\n${intro} ${code}\nIt expires in ${minutes} minutes.\n\nIf you did not try to ${action}, you can ignore this email.`,
       html: `
         <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#0f172a">
           <h2 style="margin:0 0 8px">Geo<span style="color:#0d9488">Shield</span></h2>
           <p>Hi ${safeName},</p>
-          <p>Use this code to verify your email address:</p>
+          <p>${intro}</p>
           <p style="font-size:32px;font-weight:700;letter-spacing:8px;margin:16px 0">${code}</p>
           <p>The code expires in ${minutes} minutes.</p>
           <p style="color:#64748b;font-size:13px">If you did not try to ${action}, you can ignore this email.</p>

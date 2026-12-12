@@ -22,6 +22,8 @@ const error = ref(
         ? 'We could not send the verification code. Please try again.'
         : ''
 )
+const success =
+  route.query.reset === '1' ? 'Your password was changed. Please log in with your new password.' : ''
 
 // The three bullet points on the left side
 const perks = [
@@ -191,8 +193,13 @@ async function handleLogin() {
                 <input v-model="remember" type="checkbox" class="h-4 w-4 rounded border-white/30 bg-transparent accent-emerald-400" />
                 Remember Me
               </label>
-              <a href="#" class="text-brand hover:underline">Forgot Password?</a>
+              <NuxtLink to="/forgot-password" class="text-brand hover:underline">Forgot Password?</NuxtLink>
             </div>
+
+            <!-- Success message (after a password reset) -->
+            <p v-if="success" class="rounded-lg border border-brand/40 bg-brand/10 px-3 py-2 text-sm text-brand">
+              {{ success }}
+            </p>
 
             <!-- Error message -->
             <p v-if="error" class="rounded-lg border border-risk-veryhigh/40 bg-risk-veryhigh/10 px-3 py-2 text-sm text-red-300">

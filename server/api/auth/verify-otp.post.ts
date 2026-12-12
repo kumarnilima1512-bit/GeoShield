@@ -1,7 +1,7 @@
 // POST /api/auth/verify-otp
 import { db } from '../../utils/db'
 import { toSessionUser } from '../../utils/auth'
-import { OTP_MAX_ATTEMPTS } from '../../utils/otp'
+import { OTP_MAX_ATTEMPTS , RESET_MARKER } from '../../utils/otp'
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
@@ -17,6 +17,14 @@ export default defineEventHandler(async (event) => {
     throw createError({
       statusCode: 400,
       statusMessage: 'No sign up in progress for this email. Please register again.',
+    })
+  }
+
+  // Password reset codes must only be used on the reset page
+  if (pending.passwordHash === RESET_MARKER) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Please use the password reset page for this code.',
     })
   }
 
