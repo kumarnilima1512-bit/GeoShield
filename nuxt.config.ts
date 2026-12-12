@@ -4,6 +4,16 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@nuxtjs/tailwindcss', 'nuxt-auth-utils'],
 
+    runtimeConfig: {
+    session: {
+      maxAge: 60 * 60 * 24 * 7, // login lasts 7 days
+      cookie: {
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+      },
+    },
+  },
+
   tailwindcss: {
     cssPath: '~/assets/css/main.css',
   },

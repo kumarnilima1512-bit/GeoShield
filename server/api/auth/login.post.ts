@@ -1,8 +1,9 @@
 // POST /api/auth/login
+import { readString } from '../../utils/validate'
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
-  const email = String(body?.email ?? '').trim().toLowerCase()
-  const password = String(body?.password ?? '')
+  const email = readString(body?.email, 254, 'Email').toLowerCase()
+  const password = readString(body?.password, 128, 'Password', { trim: false })
 
   if (!email || !password) {
     throw createError({ statusCode: 400, statusMessage: 'Please enter your email and password.' })
@@ -18,11 +19,21 @@ export default defineEventHandler(async (event) => {
     })
   }
 
+  if (!user) {
+    // Do the same slow password check even when the email does not exist,
+    // so response time does not reveal which emails are registered.
+    dummyHash ??= await hashPassword('geoshield-timing-protection')
+    await verifyPassword(dummyHash, password)
+    throw createError({ statusCode: 401, statusMessage: 'Invalid email or password.' })
+  }
+
   // Same message for "no such user" and "wrong password" so attackers learn nothing
-  if (!user || !(await verifyPassword(user.passwordHash!, password))) {
+  if (!(await verifyPassword(user.passwordHash!, password))) {
     throw createError({ statusCode: 401, statusMessage: 'Invalid email or password.' })
   }
 
   await setUserSession(event, { user: toSessionUser(user) })
   return { ok: true }
 })
+
+let dummyHash: string | undefined

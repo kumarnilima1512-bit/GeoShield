@@ -1,4 +1,5 @@
 // POST /api/auth/register
+import { readString } from '../../utils/validate'
 import { db } from '../../utils/db'
 import {
   OTP_RESEND_SECONDS,
@@ -10,9 +11,9 @@ import {
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
-  const name = String(body?.name ?? '').trim()
-  const email = String(body?.email ?? '').trim().toLowerCase()
-  const password = String(body?.password ?? '')
+  const name = readString(body?.name, 80, 'Name')
+  const email = readString(body?.email, 254, 'Email').toLowerCase()
+  const password = readString(body?.password, 128, 'Password', { trim: false })
 
   if (!name || !email || !password) {
     throw createError({ statusCode: 400, statusMessage: 'Please fill in all the fields.' })

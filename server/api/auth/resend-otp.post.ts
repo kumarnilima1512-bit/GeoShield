@@ -10,7 +10,7 @@ import {
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
-  const email = String(body?.email ?? '').trim().toLowerCase()
+  const email = String(body?.email ?? '').trim().toLowerCase().slice(0, 254)
 
   const pending = email ? await db.orm.public.PendingSignup.first({ email }) : null
   if (!pending) {
@@ -18,6 +18,17 @@ export default defineEventHandler(async (event) => {
       statusCode: 400,
       statusMessage: 'No sign up in progress for this email. Please register again.',
     })
+  }
+
+  // A Google sign-in code can only be re-sent from the browser that started the Google flow
+  if (pending.passwordHash === '') {
+    const { pendingGoogle } = await getUserSession(event)
+    if (pendingGoogle?.email !== email) {
+      throw createError({
+        statusCode: 400,
+        statusMessage: 'Your Google sign-in has expired. Please try again.',
+      })
+    }
   }
 
   const waitMs = OTP_RESEND_SECONDS * 1000 - (Date.now() - pending.lastSentAt.getTime())
