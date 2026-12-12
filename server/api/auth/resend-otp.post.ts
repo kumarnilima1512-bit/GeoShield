@@ -38,7 +38,8 @@ export default defineEventHandler(async (event) => {
     lastSentAt: new Date(now),
   })
 
-  await sendOtpEmail(email, pending.name, code)
+  // An empty passwordHash marks a Google sign-in waiting for its code
+  await sendOtpEmail(email, pending.name, code, pending.passwordHash === '' ? 'login' : 'signup')
 
   return { ok: true, resendAfter: OTP_RESEND_SECONDS }
 })

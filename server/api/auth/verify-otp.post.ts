@@ -1,5 +1,4 @@
 // POST /api/auth/verify-otp
-// Step 2 of sign up. If the code is correct, the account is created and the user is logged in.
 import { db } from '../../utils/db'
 import { toSessionUser } from '../../utils/auth'
 import { OTP_MAX_ATTEMPTS } from '../../utils/otp'
@@ -18,6 +17,17 @@ export default defineEventHandler(async (event) => {
     throw createError({
       statusCode: 400,
       statusMessage: 'No sign up in progress for this email. Please register again.',
+    })
+  }
+
+  // An empty passwordHash marks a Google sign-in. Those must come from the browser
+  // that started the Google flow (the session cookie remembers it).
+  const isGoogleFlow = pending.passwordHash === ''
+  const google = isGoogleFlow ? (await getUserSession(event)).pendingGoogle : undefined
+  if (isGoogleFlow && (!google || google.email !== email)) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Your Google sign-in has expired. Please try again.',
     })
   }
 
@@ -49,15 +59,36 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const user = await db.orm.public.User.create({
-      name: pending.name,
-      email,
-      passwordHash: pending.passwordHash,
-      googleId: null,
-      avatar: null,
-    })
+    let user = await db.orm.public.User.first({ email })
+
+    if (!user) {
+      user = await db.orm.public.User.create({
+        name: pending.name,
+        email,
+        passwordHash: isGoogleFlow ? null : pending.passwordHash,
+        googleId: google?.googleId ?? null,
+        avatar: google?.avatar ?? null,
+      })
+    } else if (isGoogleFlow && !user.googleId) {
+      // The email already had an email/password account: link Google to it
+      const linked = await db.orm.public.User
+        .where({ id: user.id })
+        .update({
+          googleId: google!.googleId,
+          avatar: user.avatar ?? google!.avatar ?? null,
+        })
+      if (linked) user = linked
+    } else if (!isGoogleFlow) {
+      // Someone else finished signing up with this email while the code was pending
+      throw createError({
+        statusCode: 409,
+        statusMessage: 'An account with this email already exists. Try logging in instead.',
+      })
+    }
+
     await db.orm.public.PendingSignup.where({ email }).delete()
-    await setUserSession(event, { user: toSessionUser(user) })
+    // replace (not merge) so the leftover `pendingGoogle` data is removed from the session
+    await replaceUserSession(event, { user: toSessionUser(user) })
   } catch (error) {
     // 23505 is the PostgreSQL code for a unique constraint violation
     if ((error as { sqlState?: string }).sqlState === '23505') {

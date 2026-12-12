@@ -37,7 +37,12 @@ function escapeHtml(value: string): string {
 }
 
 // Sends the code by email. Throws a readable error if the address is rejected or sending fails.
-export async function sendOtpEmail(to: string, name: string, code: string): Promise<void> {
+export async function sendOtpEmail(
+  to: string,
+  name: string,
+  code: string,
+  purpose: 'signup' | 'login' = 'signup',
+): Promise<void> {
   const user = process.env.SMTP_USER
   const pass = process.env.SMTP_PASS
 
@@ -57,12 +62,14 @@ export async function sendOtpEmail(to: string, name: string, code: string): Prom
   const minutes = OTP_TTL_MS / 60000
   const safeName = escapeHtml(name)
 
+  const action = purpose === 'login' ? 'log in' : 'sign up'
+
   try {
     await transporter.sendMail({
       from: process.env.MAIL_FROM || `GeoShield <${user}>`,
       to,
       subject: `${code} is your GeoShield verification code`,
-      text: `Hi ${name},\n\nYour GeoShield verification code is ${code}.\nIt expires in ${minutes} minutes.\n\nIf you did not try to sign up, you can ignore this email.`,
+      text: `Hi ${name},\n\nYour GeoShield verification code is ${code}.\nIt expires in ${minutes} minutes.\n\nIf you did not try to ${action}, you can ignore this email.`,
       html: `
         <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#0f172a">
           <h2 style="margin:0 0 8px">Geo<span style="color:#0d9488">Shield</span></h2>
@@ -70,7 +77,7 @@ export async function sendOtpEmail(to: string, name: string, code: string): Prom
           <p>Use this code to verify your email address:</p>
           <p style="font-size:32px;font-weight:700;letter-spacing:8px;margin:16px 0">${code}</p>
           <p>The code expires in ${minutes} minutes.</p>
-          <p style="color:#64748b;font-size:13px">If you did not try to sign up, you can ignore this email.</p>
+          <p style="color:#64748b;font-size:13px">If you did not try to ${action}, you can ignore this email.</p>
         </div>`,
     })
   } catch (error) {

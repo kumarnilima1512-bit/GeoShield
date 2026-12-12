@@ -18,7 +18,9 @@ const error = ref(
     ? 'Google sign-in failed. Please try again.'
     : route.query.error === 'google_unverified'
       ? 'Your Google email address is not verified.'
-      : ''
+      : route.query.error === 'google_otp_failed'
+        ? 'We could not send the verification code. Please try again.'
+        : ''
 )
 
 // The three bullet points on the left side

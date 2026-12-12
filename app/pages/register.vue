@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'auth' }) // blank layout, no header or footer
+definePageMeta({ layout: 'auth', middleware: 'guest' }) // blank layout, no header or footer
 useHead({ title: 'Sign Up | GeoShield' })
 
 const { fetch: refreshSession } = useUserSession()
@@ -8,8 +8,7 @@ const form = reactive({ name: '', email: '', password: '', confirm: '' })
 const show = reactive({ password: false, confirm: false })
 const loading = ref(false)
 const error = ref('')
-const notice = ref('') // success messages, for example "A new code has been sent"
-
+const notice = ref('') 
 // Sign up has two steps: 'form' (enter details) and 'otp' (enter the emailed code)
 const step = ref<'form' | 'otp'>('form')
 const pendingEmail = ref('') // the email the code was sent to (normalized by the server)
@@ -122,7 +121,7 @@ async function handleVerify() {
       body: { email: pendingEmail.value, code: otp.value },
     })
     await refreshSession() // load the new session into the app
-    await navigateTo('/')
+    await navigateTo('/dashboard')
   } catch (err) {
     error.value = getErrorMessage(err, 'Could not verify the code. Please try again.')
   } finally {
@@ -322,8 +321,8 @@ function backToForm() {
             </div>
 
             <!-- Google -->
-            <button
-              type="button"
+              <a
+              href="/auth/google"
               class="flex w-full items-center justify-center gap-3 rounded-full bg-white py-3 font-semibold text-slate-800 transition hover:bg-slate-100"
             >
               <svg class="h-5 w-5" viewBox="0 0 48 48">
@@ -333,7 +332,7 @@ function backToForm() {
                 <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.1-5.5c-2 1.4-4.6 2.3-8.8 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z" />
               </svg>
               Sign up with Google
-            </button>
+            </a>
 
             <!-- GitHub -->
             <button
