@@ -59,7 +59,10 @@ const features = [
       <div class="relative mx-auto grid max-w-7xl items-center gap-6 px-6 py-8 sm:py-12 lg:grid-cols-2 lg:gap-10 lg:py-16">
         <div>
           <span class="inline-flex items-center gap-2 rounded-full border border-brand/40 px-4 py-2 text-sm text-white">
-            <span class="text-risk-moderate">★</span> Our Features
+            <svg class="h-4 w-4 text-risk-moderate" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z" />
+</svg>
+Our Features
           </span>
           <h1 class="mt-4 text-3xl font-extrabold leading-tight text-white sm:mt-6 sm:text-4xl md:text-6xl">
             Powerful Features for a
@@ -121,7 +124,11 @@ const features = [
     <section class="mx-auto max-w-7xl px-6 pb-10 lg:pb-20">
       <div class="glass-card flex flex-col items-center justify-between gap-5 overflow-hidden p-5 sm:p-8 md:flex-row">
         <div class="flex items-center gap-5">
-          <span class="text-4xl text-brand">🌱</span>
+          <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-brand/40 text-brand">
+  <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 21v-9 M12 12c0-4-3-6-7-6 0 4 3 6 7 6Z M12 14c0-3 2-5 6-5 0 3-2 5-6 5Z" />
+  </svg>
+</span>
           <div>
             <h2 class="text-2xl font-semibold text-white">Together for a Safer Planet</h2>
             <p class="mt-1 max-w-xl text-sm text-slate-300">
@@ -131,7 +138,7 @@ const features = [
           </div>
         </div>
         <NuxtLink to="/dashboard" class="btn-primary shrink-0">
-          Explore Dashboard
+          Try Now
           <span aria-hidden="true">→</span>
         </NuxtLink>
       </div>

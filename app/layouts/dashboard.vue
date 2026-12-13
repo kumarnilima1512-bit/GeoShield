@@ -46,12 +46,12 @@ const sidebarOpen = ref(false)
               Building Resilience for a Sustainable Future
             </p>
             <!-- bell -->
-            <button class="relative text-slate-200 hover:text-white" aria-label="Notifications">
+            <!-- <button class="relative text-slate-200 hover:text-white" aria-label="Notifications">
               <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2z M10 21h4" />
               </svg>
               <span class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-risk-veryhigh"></span>
-            </button>
+            </button> -->
             <!-- avatar: later show the logged-in user's initials -->
                         <span class="flex h-10 w-10 items-center justify-center rounded-full border border-brand/50 bg-navy-800 text-sm font-semibold text-white">
               {{ initials }}

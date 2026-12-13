@@ -1,33 +1,27 @@
 <script setup lang="ts">
 useHead({ title: 'Contact | GeoShield' })
 
-// TODO (team): replace these with the project's REAL details, or delete what you don't have
+const REPO = 'https://github.com/kumarnilima1512-bit/GeoShield'
+
 const info = [
-  { title: 'Our Office', lines: ['Dr. Sudhir Chandra Sur Institute Of Technology & Sports Complex,', 'Kolkata – 700074, West Bengal, India'],
-    icon: 'M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
-  { title: 'Email Us', lines: ['geoshield@research.in'],
-    icon: 'M3 5h18v14H3z M3 7l9 6 9-6' },
-  { title: 'Call Us', lines: ['+91 98765 43210'],
-    icon: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z' },
-  { title: 'Our Hours', lines: ['Mon – Sat: 9:00 AM – 6:00 PM (IST)'],
-    icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M12 7v5l3 2' },
+  {
+    title: 'Email Us',
+    text: 'geoshield@research.in',
+    href: 'mailto:geoshield@research.in',
+    external: false,
+    icon: 'M3 5h18v14H3z M3 7l9 6 9-6',
+  },
+  {
+    title: 'GitHub',
+    text: 'kumarnilima1512-bit/GeoShield',
+    href: REPO,
+    external: true,
+    icon: 'M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16',
+  },
 ]
 
-// Keep this list in sync with the server (server/api/contact.post.ts)
+// Keep this list in sync with the server
 const subjects = ['General Question', 'Collaboration', 'Report an Issue', 'Feedback']
-
-const quickLinks = [
-  { label: 'Home', to: '/' },
-  { label: 'Dashboard', to: '/dashboard' },
-  { label: 'About', to: '/about' },
-  { label: 'Features', to: '/features' },
-  { label: 'Contact', to: '/contact' },
-]
-
-// Add more only when you have real links
-const socials = [
-  { label: 'GitHub', short: 'GH', href: 'https://github.com/kumarbackenedit/GeoShield' },
-]
 
 // ---------------- Form ----------------
 const MAX_MESSAGE = 1000
@@ -50,7 +44,6 @@ async function submit() {
   feedback.value = ''
   if (!validate()) return
 
-  // Real people never see the hidden field. If it is filled, a bot did it, so pretend it worked.
   if (form.website) {
     status.value = 'success'
     feedback.value = 'Thanks! Your message has been sent.'
@@ -59,7 +52,6 @@ async function submit() {
 
   status.value = 'sending'
   try {
-    // backenedbackenedPOST /api/contact (see the notes for what it receives)
     await $fetch('/api/contact', {
       method: 'POST',
       timeout: 15000,
@@ -73,9 +65,9 @@ async function submit() {
     })
     status.value = 'success'
     feedback.value = 'Thanks! Your message has been sent. We will reply soon.'
-    form.name = form.email = form.subject = form.message = '' // clear only after a REAL success
+    form.name = form.email = form.subject = form.message = ''
   } catch (e: any) {
-    status.value = 'error' // the form keeps what the visitor typed
+    status.value = 'error'
     const code = e?.statusCode ?? e?.status
     feedback.value =
       code === 429
@@ -88,7 +80,6 @@ async function submit() {
   }
 }
 
-// Shared look for inputs (red border when a field has an error)
 const baseInput =
   'w-full rounded-xl border bg-navy-900/70 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition focus:border-brand focus:ring-1 focus:ring-brand'
 function field(key: keyof typeof fieldErrors) {
@@ -127,7 +118,14 @@ function field(key: keyof typeof fieldErrors) {
               </div>
               <div class="min-w-0">
                 <p class="font-semibold text-white">{{ i.title }}</p>
-                <p v-for="l in i.lines" :key="l" class="break-words text-sm text-slate-300">{{ l }}</p>
+                <a
+                  :href="i.href"
+                  :target="i.external ? '_blank' : undefined"
+                  :rel="i.external ? 'noopener' : undefined"
+                  class="break-all text-sm text-slate-300 hover:text-brand"
+                >
+                  {{ i.text }}
+                </a>
               </div>
             </li>
           </ul>
@@ -139,7 +137,7 @@ function field(key: keyof typeof fieldErrors) {
             <h2 class="flex items-center gap-3 text-xl font-semibold text-white">
               <span class="text-brand">➤</span> Send Us a Message
             </h2>
-            <span class="rounded-full border border-brand/40 px-3 py-1 text-xs text-white">⚡ We'll reply soon!</span>
+            <span class="rounded-full border border-brand/40 px-3 py-1 text-xs text-white">We'll reply soon!</span>
           </div>
 
           <!-- Spam trap: invisible to people, bots fill it in -->
@@ -215,34 +213,6 @@ function field(key: keyof typeof fieldErrors) {
             {{ feedback }}
           </p>
         </form>
-      </div>
-
-      <!-- Follow + quick links -->
-      <div class="glass-card mt-10 grid gap-6 p-5 sm:mt-14 sm:p-6 md:grid-cols-2 md:gap-8">
-        <div>
-          <h3 class="text-lg font-semibold text-white">Follow Our Journey</h3>
-          <p class="mt-1 text-sm text-slate-400">Stay updated with our latest research, projects and insights.</p>
-          <div class="mt-4 flex gap-3">
-            <a
-              v-for="s in socials" :key="s.label" :href="s.href" :aria-label="s.label"
-              target="_blank" rel="noopener"
-              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-sm text-white hover:border-brand hover:text-brand"
-            >
-              {{ s.short }}
-            </a>
-          </div>
-        </div>
-
-        <div class="md:border-l md:border-white/10 md:pl-8">
-          <h3 class="text-lg font-semibold text-white">Quick Links</h3>
-          <ul class="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-slate-300">
-            <li v-for="l in quickLinks" :key="l.to">
-              <NuxtLink :to="l.to" class="flex items-center justify-between hover:text-brand">
-                {{ l.label }} <span class="text-slate-500">›</span>
-              </NuxtLink>
-            </li>
-          </ul>
-        </div>
       </div>
     </div>
   </div>

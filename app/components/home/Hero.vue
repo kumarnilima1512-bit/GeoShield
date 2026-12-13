@@ -25,7 +25,7 @@ const demoOpen = ref(false)
         <div class="mt-2 h-1 w-56 rounded-full bg-gradient-to-r from-brand to-transparent"></div>
 
         <h2 class="mt-5 text-xl font-semibold text-white sm:text-2xl md:text-3xl lg:mt-8">
-          AI-Powered Watershed &amp; Early Disaster Warning System.
+          AI-Powered Watershed Monitoring &amp; Early Disaster Warning System.
         </h2>
         <p class="mt-4 max-w-md text-slate-300">
           Monitor. Analyze. Alert — for a safer, greener and more resilient tomorrow.
@@ -33,7 +33,7 @@ const demoOpen = ref(false)
 
         <div class="mt-6 grid grid-cols-2 gap-3 sm:flex sm:gap-4 lg:mt-8">
   <NuxtLink to="/dashboard" class="btn-primary justify-center !px-4 text-sm sm:!px-6 sm:text-base">
-            Explore Dashboard
+            Try Now
             <span aria-hidden="true">→</span>
           </NuxtLink>
                     <button

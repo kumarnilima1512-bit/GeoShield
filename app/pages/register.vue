@@ -193,7 +193,7 @@ function backToForm() {
       <NuxtLink to="/login" class="ml-1 font-semibold text-brand hover:underline">Login →</NuxtLink>
     </p>
 
-    <div class="relative mx-auto grid min-h-screen max-w-7xl items-center gap-12 px-6 py-10 lg:grid-cols-2">
+    <div class="relative mx-auto grid min-h-screen max-w-7xl items-center gap-12 px-6 pb-10 pt-10 lg:grid-cols-2 lg:pt-28">
       <!-- ===== Left: text ===== -->
       <section class="hidden lg:block">
         <NuxtLink to="/" class="inline-flex items-center gap-3">
