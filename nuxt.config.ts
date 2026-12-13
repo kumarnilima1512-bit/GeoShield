@@ -5,6 +5,9 @@ export default defineNuxtConfig({
   modules: ['@nuxtjs/tailwindcss', 'nuxt-auth-utils'],
 
     runtimeConfig: {
+      public: {
+      siteUrl: 'https://geoshield-monitoring-system.vercel.app',
+    },
     session: {
       maxAge: 60 * 60 * 24 * 7, // login lasts 7 days
       cookie: {
