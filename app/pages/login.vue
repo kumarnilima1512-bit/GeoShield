@@ -1,4 +1,5 @@
 <script setup lang="ts">
+useSeoMeta({ robots: 'noindex, nofollow' })
 // 'guest' middleware (app/middleware/guest.ts) sends already logged-in users to /dashboard
 definePageMeta({ layout: 'auth', middleware: 'guest' })
 useHead({ title: 'Login | GeoShield' })

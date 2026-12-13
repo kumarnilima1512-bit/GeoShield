@@ -1,7 +1,6 @@
 <script setup lang="ts">
 // Code step for Google sign up / login. Reached from server/routes/auth/google.get.ts.
-// (Email + password sign up has its own code step inside register.vue.)
-// Only people who just came back from Google (session has `pendingGoogle`) can open this page.
+useSeoMeta({ robots: 'noindex, nofollow' })
 definePageMeta({
   layout: 'auth',
   middleware: [

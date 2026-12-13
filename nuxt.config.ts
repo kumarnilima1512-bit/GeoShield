@@ -32,7 +32,7 @@ export default defineNuxtConfig({
     head: {
       title: 'GeoShield | Predict. Protect. Preserve.',
       meta: [
-        { name: 'description', content: 'AI-Powered Watershed & Early Disaster Warning System' },
+        { name: 'description', content: 'AI-Powered Watershed Monitoring & Early Disaster Warning System' },
       ],
       link: [
                 { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },

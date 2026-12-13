@@ -1,4 +1,5 @@
 <script setup lang="ts">
+useSeoMeta({ robots: 'noindex, nofollow' })
 definePageMeta({ layout: 'dashboard', middleware: 'auth' })// sidebar layout, no site header or footer
 useHead({ title: 'Dashboard | GeoShield' })
 

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+
+useSeoMeta({ robots: 'noindex, nofollow' })
+
 definePageMeta({ layout: 'auth', middleware: 'guest' }) // blank layout, no header or footer
 useHead({ title: 'Sign Up | GeoShield' })
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // Two steps on one page: 1) enter email  2) enter the emailed code and a new password
+useSeoMeta({ robots: 'noindex, nofollow' })
 definePageMeta({ layout: 'auth', middleware: 'guest' })
 useHead({ title: 'Forgot Password | GeoShield' })
 
