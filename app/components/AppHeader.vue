@@ -7,7 +7,7 @@ const links = [
   { label: 'Contact', to: '/contact' },
 ]
 
-const { isLoggedIn } = useAuth()
+const { isLoggedIn, logout } = useAuth()
 const menuOpen = ref(false)
 </script>
 
@@ -34,9 +34,13 @@ const menuOpen = ref(false)
       </nav>
 
       <!-- Login / Sign Up (desktop) -->
-      <div v-if="!isLoggedIn" class="hidden items-center gap-3 lg:flex">
-        <NuxtLink to="/login" class="text-sm font-medium text-slate-200 hover:text-white">Login</NuxtLink>
-        <NuxtLink to="/register" class="btn-primary !px-5 !py-2 text-sm">Sign Up</NuxtLink>
+            <!-- Login / Sign Up, or the profile menu once logged in (desktop) -->
+      <div class="hidden items-center gap-3 lg:flex">
+        <template v-if="!isLoggedIn">
+          <NuxtLink to="/login" class="text-sm font-medium text-slate-200 hover:text-white">Login</NuxtLink>
+          <NuxtLink to="/register" class="btn-primary !px-5 !py-2 text-sm">Sign Up</NuxtLink>
+        </template>
+        <UserMenu v-else />
       </div>
 
       <!-- Hamburger button (mobile) -->
@@ -65,6 +69,12 @@ const menuOpen = ref(false)
         <NuxtLink to="/login" class="btn-outline justify-center !py-2.5 text-sm" @click="menuOpen = false">Login</NuxtLink>
         <NuxtLink to="/register" class="btn-primary justify-center !py-2.5 text-sm" @click="menuOpen = false">Sign Up</NuxtLink>
       </div>
+
+            <div v-else class="mt-3 grid grid-cols-2 gap-3 border-t border-white/10 pt-4">
+        <NuxtLink to="/dashboard" class="btn-primary justify-center !py-2.5 text-sm" @click="menuOpen = false">Dashboard</NuxtLink>
+        <button type="button" class="btn-outline justify-center !py-2.5 text-sm" @click="logout">Logout</button>
+      </div>
+      
     </nav>
   </header>
 </template>
