@@ -21,7 +21,7 @@ const quickLinks = [
           Stay updated with our latest research, projects and insights.
         </p>
         <NuxtLink to="/" class="mt-5 inline-flex items-center gap-3" aria-label="GeoShield home">
-          <img src="/logo-icon.jpg" alt="GeoShield" class="h-12 w-auto mix-blend-screen" />
+          <img src="/logo-full.jpg" alt="GeoShield" class="h-12 w-auto mix-blend-screen" />
           <span class="text-2xl font-bold text-white">Geo<span class="text-brand">Shield</span></span>
         </NuxtLink>
       </div>

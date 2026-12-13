@@ -16,7 +16,7 @@ const menuOpen = ref(false)
     <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
       <!-- Logo -->
       <NuxtLink to="/" class="flex items-center gap-3" aria-label="GeoShield home">
-        <img src="/logo-icon.jpg" alt="GeoShield" class="h-11 w-auto mix-blend-screen" />
+        <img src="/logo-full.jpg" alt="GeoShield" class="h-11 w-auto mix-blend-screen" />
         <span class="text-2xl font-bold text-white">Geo<span class="text-brand">Shield</span></span>
       </NuxtLink>
 
@@ -74,7 +74,7 @@ const menuOpen = ref(false)
         <NuxtLink to="/dashboard" class="btn-primary justify-center !py-2.5 text-sm" @click="menuOpen = false">Dashboard</NuxtLink>
         <button type="button" class="btn-outline justify-center !py-2.5 text-sm" @click="logout">Logout</button>
       </div>
-      
+
     </nav>
   </header>
 </template>

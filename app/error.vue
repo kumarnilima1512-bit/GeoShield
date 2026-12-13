@@ -34,7 +34,7 @@ const goBack = () => {
 
     <div class="relative w-full max-w-xl">
       <NuxtLink to="/" class="mb-6 inline-flex items-center gap-2" @click.prevent="goHome">
-        <img src="/logo-icon.jpg" alt="GeoShield" class="h-12 w-auto mix-blend-screen" />
+        <img src="/logo-full.jpg" alt="GeoShield" class="h-12 w-auto mix-blend-screen" />
         <span class="text-2xl font-bold text-white">Geo<span class="text-brand">Shield</span></span>
       </NuxtLink>
 
