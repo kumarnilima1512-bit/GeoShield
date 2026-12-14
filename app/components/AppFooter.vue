@@ -47,7 +47,7 @@ const quickLinks = [
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <path d="m3 7 9 6 9-6" />
             </svg>
-            <a href="mailto:geoshield@research.in" class="break-all hover:text-brand">geoshield@research.in</a>
+            <a href="mailto:geoshieldadmin@gmail.com" class="break-all hover:text-brand">geoshieldadmin@gmail.com</a>
           </li>
           <li class="flex items-center gap-3">
             <svg class="h-5 w-5 shrink-0 text-slate-400" fill="currentColor" viewBox="0 0 24 24">

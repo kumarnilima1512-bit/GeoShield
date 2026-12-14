@@ -6,8 +6,8 @@ const REPO = 'https://github.com/kumarnilima1512-bit/GeoShield'
 const info = [
   {
     title: 'Email Us',
-    text: 'geoshield@research.in',
-    href: 'mailto:geoshield@research.in',
+    text: 'geoshieldadmin@gmail.com',
+    href: 'mailto:geoshieldadmin@gmail.com',
     external: false,
     icon: 'M3 5h18v14H3z M3 7l9 6 9-6',
   },

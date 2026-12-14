@@ -11,6 +11,7 @@ const LIMITS: Record<string, { max: number; windowMs: number }> = {
   '/api/auth/resend-otp': { max: 5, windowMs: 15 * MINUTE },
   '/api/auth/forgot-password': { max: 5, windowMs: 15 * MINUTE },
   '/api/auth/reset-password': { max: 10, windowMs: 15 * MINUTE },
+  '/api/contact': { max: 5, windowMs: 60 * MINUTE },
   '/auth/google': { max: 20, windowMs: 15 * MINUTE },
 }
 
